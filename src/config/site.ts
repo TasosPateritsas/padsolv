@@ -39,7 +39,7 @@ export const site = {
   stats,
   booking: {
     provider: "calendly",
-    calendlyUrl: "https://calendly.com/TODO/intro-call",
+    calendlyUrl: "https://calendly.com/padsolv/30min",
     durationMin: 30,
   },
   google: {
