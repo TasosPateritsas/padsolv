@@ -44,18 +44,14 @@ npm start
 
 ## Contact form email
 
-The contact form and the launch list email the team through [EmailJS](https://www.emailjs.com) (`src/lib/mail.ts`), called from the server. Messages go to `info@padsolv.com`, which Cloudflare Email Routing forwards to all three of us, with the visitor's address as Reply-To. If the variables below are missing, the forms show an error instead of pretending to send.
+The contact form and the launch list email the team from the server (`src/lib/mail.ts`), with the visitor's address as Reply-To. If nothing is configured, the forms show an error instead of pretending to send.
 
-Set these in the Cloudflare dashboard (Workers & Pages, genesis-landing, Settings, Variables and Secrets), or in `.dev.vars` locally:
+Mail goes out through [Resend](https://resend.com). The `padsolv.com` domain is verified there (region eu-west-1), the sender is `forms@padsolv.com`, and the notification goes to `info@padsolv.com`, which Cloudflare Email Routing forwards to all three of us.
 
-| Name | Type | Where to find it |
-| --- | --- | --- |
-| `EMAILJS_SERVICE_ID` | text | EmailJS, Email Services |
-| `EMAILJS_TEMPLATE_ID` | text | EmailJS, Email Templates |
-| `EMAILJS_PUBLIC_KEY` | text | EmailJS, Account, General |
-| `EMAILJS_PRIVATE_KEY` | secret | EmailJS, Account, General |
+- `RESEND_API_KEY` (secret, required): a Resend API key. Locally, put it in `.dev.vars`.
+- `MAIL_TO` (plain variable, optional): comma-separated recipients that replace `info@padsolv.com`.
 
-In EmailJS, turn on "Allow EmailJS API for non-browser applications" under Account, Security. Without it the server call is refused. Template fields: To `{{to_email}}`, Subject `{{subject}}`, Reply-To `{{reply_to}}`, content `{{message}}`.
+Variables live in the Cloudflare dashboard (Workers, genesis-landing, Settings, Variables and Secrets), or in `.dev.vars` locally. A change needs a new deploy.
 
 ## Deploy
 

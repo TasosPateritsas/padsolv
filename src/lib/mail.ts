@@ -7,45 +7,49 @@ export type Mail = {
   replyTo?: string;
 };
 
-const DEFAULT_API_URL = "https://api.emailjs.com/api/v1.0/email/send";
+const RESEND_URL = "https://api.resend.com/emails";
+const SENDER = `${site.name} website <forms@padsolv.com>`;
 
 function oneLine(value: string) {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
+/** "a@x.com, b@y.com" into a clean list; falls back to the shared inbox, which forwards to the whole team. */
+function recipients(value: string | undefined): string[] {
+  const list = (value ?? "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+  return list.length > 0 ? list : [site.email];
+}
+
 /**
- * Sends a notification to the shared inbox (info@, which Cloudflare Email Routing forwards to all three of us)
- * through EmailJS's REST API, called from the server so the private key never reaches the browser.
+ * Sends a notification to the team through Resend (the padsolv.com domain is verified there).
  *
- * Needs EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY and the secret EMAILJS_PRIVATE_KEY.
- * The template maps {{to_email}}, {{subject}}, {{message}} and {{reply_to}}. MAIL_API_URL is an optional override for tests.
- * Throws when anything is missing or the provider refuses, so callers can show an error instead of a false "sent".
+ * Needs the secret RESEND_API_KEY. MAIL_TO (comma-separated) overrides the recipient, which defaults to info@padsolv.com.
+ * MAIL_API_URL overrides the endpoint, for tests only.
+ *
+ * Throws when it is not configured or Resend refuses, so callers show an error instead of a false "sent".
  */
 export async function sendMail(mail: Mail): Promise<void> {
-  const serviceId = process.env.EMAILJS_SERVICE_ID;
-  const templateId = process.env.EMAILJS_TEMPLATE_ID;
-  const publicKey = process.env.EMAILJS_PUBLIC_KEY;
-  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
-  if (!serviceId || !templateId || !publicKey || !privateKey) {
-    throw new Error("Mail is not configured: an EMAILJS_* variable is missing");
-  }
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("Mail is not configured: RESEND_API_KEY is missing");
 
-  const response = await fetch(process.env.MAIL_API_URL ?? DEFAULT_API_URL, {
+  const response = await fetch(process.env.MAIL_API_URL ?? RESEND_URL, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
     body: JSON.stringify({
-      service_id: serviceId,
-      template_id: templateId,
-      user_id: publicKey,
-      accessToken: privateKey,
-      template_params: {
-        to_email: site.email,
-        subject: oneLine(mail.subject),
-        message: mail.text,
-        reply_to: mail.replyTo ? oneLine(mail.replyTo) : site.email,
-      },
+      from: SENDER,
+      to: recipients(process.env.MAIL_TO),
+      subject: oneLine(mail.subject),
+      text: mail.text,
+      ...(mail.replyTo ? { reply_to: oneLine(mail.replyTo) } : {}),
     }),
   });
 
-  if (!response.ok) throw new Error(`Mail provider answered ${response.status}`);
+  if (!response.ok) {
+    // Resend's error body names the problem (never contains our key); keep it short for the logs.
+    const detail = (await response.text().catch(() => "")).slice(0, 200);
+    throw new Error(`Resend answered ${response.status}: ${detail}`);
+  }
 }

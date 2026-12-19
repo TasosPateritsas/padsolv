@@ -483,11 +483,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
           },
           {
             heading: "Who receives your data",
-            body: "Only the providers we need to run the site and answer you:\n\n- Cloudflare, Inc.: hosts and delivers this site and forwards email sent to @padsolv.com addresses.\n- Google (Gmail): the personal inboxes of the three of us, where forwarded email arrives.\n- EmailJS: delivers what you send through the contact form and the launch list to our inbox.\n- Calendly: only if you choose to book a call. See the Cookie Policy.\n\nWe do not share your data with anyone else, except where the law requires it.",
+            body: "Only the providers we need to run the site and answer you:\n\n- Cloudflare, Inc.: hosts and delivers this site and forwards email sent to @padsolv.com addresses.\n- Google (Gmail): the personal inboxes of the three of us, where forwarded email arrives.\n- Resend: sends what you submit through the contact form and the launch list to our inbox.\n- Calendly: only if you choose to book a call. See the Cookie Policy.\n\nWe do not share your data with anyone else, except where the law requires it.",
           },
           {
             heading: "Transfers outside the EU",
-            body: "Cloudflare, Google and Calendly are based in the United States. Where any of our providers handles your data outside the EU, the transfer relies on the EU–US Data Privacy Framework or on the EU Standard Contractual Clauses.",
+            body: "Cloudflare, Google, Resend and Calendly are based in the United States. Where any of our providers handles your data outside the EU, the transfer relies on the EU–US Data Privacy Framework or on the EU Standard Contractual Clauses.",
           },
           {
             heading: "How long we keep it",
@@ -923,11 +923,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
           },
           {
             heading: "Ποιος λαμβάνει τα δεδομένα σας",
-            body: "Μόνο οι πάροχοι που χρειαζόμαστε για να λειτουργεί το site και να σας απαντάμε:\n\n- Cloudflare, Inc.: φιλοξενεί και παραδίδει το site και προωθεί τα email που στέλνονται σε διευθύνσεις @padsolv.com.\n- Google (Gmail): τα προσωπικά εισερχόμενα των τριών μας, όπου φτάνουν τα προωθημένα email.\n- EmailJS: παραδίδει στο inbox μας όσα στέλνετε από τη φόρμα επικοινωνίας και τη λίστα launch.\n- Calendly: μόνο αν επιλέξετε να κλείσετε ραντεβού. Δείτε την Πολιτική Cookies.\n\nΔεν μοιραζόμαστε τα δεδομένα σας με κανέναν άλλον, εκτός αν το απαιτεί ο νόμος.",
+            body: "Μόνο οι πάροχοι που χρειαζόμαστε για να λειτουργεί το site και να σας απαντάμε:\n\n- Cloudflare, Inc.: φιλοξενεί και παραδίδει το site και προωθεί τα email που στέλνονται σε διευθύνσεις @padsolv.com.\n- Google (Gmail): τα προσωπικά εισερχόμενα των τριών μας, όπου φτάνουν τα προωθημένα email.\n- Resend: στέλνει στο inbox μας όσα υποβάλλετε από τη φόρμα επικοινωνίας και τη λίστα launch.\n- Calendly: μόνο αν επιλέξετε να κλείσετε ραντεβού. Δείτε την Πολιτική Cookies.\n\nΔεν μοιραζόμαστε τα δεδομένα σας με κανέναν άλλον, εκτός αν το απαιτεί ο νόμος.",
           },
           {
             heading: "Διαβιβάσεις εκτός ΕΕ",
-            body: "Η Cloudflare, η Google και το Calendly εδρεύουν στις ΗΠΑ. Όταν κάποιος πάροχός μας επεξεργάζεται τα δεδομένα σας εκτός ΕΕ, βασιζόμαστε στο πλαίσιο προστασίας δεδομένων ΕΕ–ΗΠΑ (Data Privacy Framework) ή στις Τυποποιημένες Συμβατικές Ρήτρες της ΕΕ.",
+            body: "Η Cloudflare, η Google, η Resend και το Calendly εδρεύουν στις ΗΠΑ. Όταν κάποιος πάροχός μας επεξεργάζεται τα δεδομένα σας εκτός ΕΕ, βασιζόμαστε στο πλαίσιο προστασίας δεδομένων ΕΕ–ΗΠΑ (Data Privacy Framework) ή στις Τυποποιημένες Συμβατικές Ρήτρες της ΕΕ.",
           },
           {
             heading: "Πόσο τα κρατάμε",
