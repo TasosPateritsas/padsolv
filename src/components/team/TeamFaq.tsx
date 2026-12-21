@@ -62,7 +62,7 @@ export function TeamFaq() {
               {teamFaqCopy.subtext[locale]}
             </p>
             <Link href={localizePath("/contact", locale)} className="team-faq-ask gx-up" style={stagger(3)}>
-              {teamFaqCopy.ask[locale]} →
+              <span className="team-faq-ask-text">{teamFaqCopy.ask[locale]} →</span>
             </Link>
           </div>
           <div className="team-faq-list">

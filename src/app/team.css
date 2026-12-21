@@ -857,6 +857,10 @@
   color: var(--g-brand);
   font-size: 15px;
   font-weight: 600;
+}
+
+/* The underline sits on the inner span: .gx-up on the link already owns its transition property. */
+.team-faq-ask-text {
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1.5px;
@@ -864,8 +868,8 @@
   transition: text-decoration-color 0.2s;
 }
 
-.team-faq-ask:hover,
-.team-faq-ask:focus-visible {
+.team-faq-ask:hover .team-faq-ask-text,
+.team-faq-ask:focus-visible .team-faq-ask-text {
   text-decoration-color: currentcolor;
 }
 
@@ -1196,20 +1200,21 @@
     display: block;
   }
 
+  /* The graph is 1000 units wide: about 0.68 to 0.70 of a pixel per unit at 768 and 1440, so the message renders near 14.5px. */
   .team-story-desktop .team-story-branch {
-    font-size: 20px;
+    font-size: 21px;
   }
 
   .team-story-desktop .team-story-year {
-    font-size: 17px;
-  }
-
-  .team-story-desktop .team-story-type {
     font-size: 18px;
   }
 
+  .team-story-desktop .team-story-type {
+    font-size: 19px;
+  }
+
   .team-story-desktop .team-story-message {
-    font-size: 20px;
+    font-size: 21px;
   }
 }
 
