@@ -1,5 +1,5 @@
 export {
-  generateImageMetadata,
+  alt,
   contentType,
   default,
   generateStaticParams,
