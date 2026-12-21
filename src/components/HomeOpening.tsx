@@ -18,6 +18,9 @@ export function HomeOpening() {
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState(0);
+  // Slide 1 is painted from the first render; the others are fetched once the page is idle.
+  const [loaded, setLoaded] = useState(1);
+  const loadedRef = useRef(1);
   const reduced = useReducedMotion();
   const { locale } = useLocale();
 
@@ -44,11 +47,44 @@ export function HomeOpening() {
     };
   }, [reduced]);
 
+  useEffect(() => {
+    if (reduced) return;
+    let cancelled = false;
+    let timer = 0;
+    const loadFrom = (index: number) => {
+      if (cancelled || index >= slides.length) return;
+      const image = new window.Image();
+      const next = () => {
+        if (cancelled) return;
+        loadedRef.current = Math.max(loadedRef.current, index + 1);
+        setLoaded(loadedRef.current);
+        loadFrom(index + 1);
+      };
+      image.onload = next;
+      image.onerror = next;
+      image.src = slides[index];
+    };
+    const start = () => {
+      timer = window.setTimeout(() => loadFrom(1), 300);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
+  }, [reduced]);
+
   const paused = progress > 0.55;
   const heroVisible = progress >= 0.25;
   useEffect(() => {
     if (reduced || paused) return;
-    const timer = window.setInterval(() => setActive((value) => (value + 1) % slides.length), 5000);
+    // Only move on to a slide that has finished loading.
+    const timer = window.setInterval(
+      () => setActive((value) => ((value + 1) % slides.length < loadedRef.current ? (value + 1) % slides.length : value)),
+      5000,
+    );
     return () => window.clearInterval(timer);
   }, [paused, reduced]);
 
@@ -73,13 +109,15 @@ export function HomeOpening() {
           <Hero />
         </div>
         <div className="home-opening-image" aria-hidden>
-          {slides.map((src, index) => (
-            <div
-              key={src}
-              className={`home-opening-slide${index === active ? " is-active" : ""}`}
-              style={{ backgroundImage: `linear-gradient(180deg, rgba(247,250,248,.92), transparent 190px), url("${src}")` }}
-            />
-          ))}
+          <div className="home-opening-zoom">
+            {slides.map((src, index) => (
+              <div
+                key={src}
+                className={`home-opening-slide${index === active ? " is-active" : ""}`}
+                style={index < loaded ? { backgroundImage: `linear-gradient(180deg, rgba(247,250,248,.92), transparent 190px), url("${src}")` } : undefined}
+              />
+            ))}
+          </div>
         </div>
         <div className="home-opening-copy">
           <p className="home-opening-eyebrow">{locale === "el" ? "Καλώς ήρθατε στην PADsolv" : "Welcome to PADsolv"}</p>
