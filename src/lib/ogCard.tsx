@@ -44,8 +44,7 @@ function Wordmark({ size, ink, accent, cursor, full = true }: {
 }
 
 const background = {
-  backgroundImage:
-    "radial-gradient(70% 55% at 88% 18%, rgba(120,196,170,.38), transparent 60%), radial-gradient(55% 45% at 12% 88%, rgba(15,110,86,.10), transparent 55%), radial-gradient(40% 35% at 70% 75%, rgba(180,220,205,.35), transparent 50%), linear-gradient(#F4FAF7 0%, #F7FAF8 45%, #F5F8F6 100%)",
+  backgroundImage: `radial-gradient(70% 55% at 88% 18%, rgba(120,196,170,.38), transparent 60%), radial-gradient(55% 45% at 12% 88%, rgba(15,110,86,.10), transparent 55%), radial-gradient(40% 35% at 70% 75%, rgba(180,220,205,.35), transparent 50%), linear-gradient(${site.colors.light}, ${site.colors.light})`,
 } as const;
 
 function dataUrl(publicPath: string) {
@@ -69,9 +68,9 @@ export function siteOgImage(line1: string, line2: string) {
           ...background,
         }}
       >
-        <Wordmark size={84} ink="#15201C" accent="#2F6E58" cursor="#2F6E58" />
-        <div style={{ fontSize: 54, fontWeight: 600, color: "#14181A", marginTop: 28, letterSpacing: -1 }}>{line1}</div>
-        <div style={{ fontSize: 54, fontWeight: 600, color: "#0F6E56", letterSpacing: -1 }}>{line2}</div>
+        <Wordmark size={84} ink={site.colors.heading} accent={site.colors.brand} cursor={site.colors.brand} />
+        <div style={{ fontSize: 54, fontWeight: 600, color: site.colors.heading, marginTop: 28, letterSpacing: -1 }}>{line1}</div>
+        <div style={{ fontSize: 54, fontWeight: 600, color: site.colors.brand, letterSpacing: -1 }}>{line2}</div>
       </div>
     ),
     { ...ogSize, fonts: loadImageFonts() },
@@ -110,16 +109,16 @@ export function projectOgImage(project: Project, locale: Locale) {
               flexDirection: "column",
               width: 760,
               height: 390,
-              background: "#ffffff",
+              background: site.colors.white,
               borderRadius: 16,
               overflow: "hidden",
               border: "1px solid rgba(0,0,0,.08)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", height: 28, padding: "0 12px", gap: 6 }}>
-              <div style={{ width: 8, height: 8, borderRadius: 8, background: "#C5CDC8" }} />
-              <div style={{ width: 8, height: 8, borderRadius: 8, background: "#C5CDC8" }} />
-              <div style={{ width: 8, height: 8, borderRadius: 8, background: "#C5CDC8" }} />
+              <div style={{ width: 8, height: 8, borderRadius: 8, background: site.colors.border }} />
+              <div style={{ width: 8, height: 8, borderRadius: 8, background: site.colors.border }} />
+              <div style={{ width: 8, height: 8, borderRadius: 8, background: site.colors.border }} />
             </div>
             {/* Satori renders plain <img> only; next/image does not work in ImageResponse. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -133,7 +132,7 @@ export function projectOgImage(project: Project, locale: Locale) {
               top: 36,
               width: 168,
               height: 340,
-              background: "#0E1413",
+              background: site.colors.heading,
               borderRadius: 22,
               padding: 7,
             }}
@@ -150,8 +149,8 @@ export function projectOgImage(project: Project, locale: Locale) {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 22 }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 40, fontWeight: 600, color: "#14181A" }}>{name}</div>
-            <div style={{ fontSize: 22, color: "#0F6E56", marginTop: 4 }}>{share}</div>
+            <div style={{ fontSize: 40, fontWeight: 600, color: site.colors.heading }}>{name}</div>
+            <div style={{ fontSize: 22, color: site.colors.brand, marginTop: 4 }}>{share}</div>
           </div>
           <div
             style={{
@@ -164,7 +163,7 @@ export function projectOgImage(project: Project, locale: Locale) {
               background: site.colors.dark,
             }}
           >
-            <Wordmark size={21} ink="#F4F8F5" accent={site.colors.mint} cursor={site.colors.mint} full={false} />
+            <Wordmark size={21} ink={site.colors.light} accent={site.colors.mint} cursor={site.colors.mint} full={false} />
           </div>
         </div>
       </div>
