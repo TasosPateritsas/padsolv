@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "genesis-landing",
+  "name": "padsolv",
   "main": ".open-next/worker.js",
   "workers_dev": true,
   "routes": [{ "pattern": "padsolv.com", "custom_domain": true }],
@@ -13,7 +13,7 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "genesis-landing"
+      "service": "padsolv"
     }
   ],
   "images": {

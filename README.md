@@ -51,13 +51,13 @@ Mail goes out through [Resend](https://resend.com). The `padsolv.com` domain is 
 - `RESEND_API_KEY` (secret, required): a Resend API key. Locally, put it in `.dev.vars`.
 - `MAIL_TO` (plain variable, optional): comma-separated recipients that replace `info@padsolv.com`.
 
-Variables live in the Cloudflare dashboard (Workers, genesis-landing, Settings, Variables and Secrets), or in `.dev.vars` locally. A change needs a new deploy.
+Variables live in the Cloudflare dashboard (Workers & Pages, padsolv, Settings, Variables and Secrets), or in `.dev.vars` locally. Add `RESEND_API_KEY` with type **Secret**: a plain variable added in the dashboard is deleted by the next `wrangler deploy`, a secret is kept. A change needs a new deploy.
 
 ## Deploy
 
-Connected to Vercel from the `main` branch.
+The site runs as the Cloudflare Worker `padsolv` and is served at padsolv.com. Workers Builds deploys it on every push to `main`.
 
-Use these commands in Workers Builds for `genesis-landing`.
+Use these commands in Workers Builds for `padsolv`.
 
 - Build command `npx opennextjs-cloudflare build`
 - Deploy command `npx opennextjs-cloudflare deploy`
