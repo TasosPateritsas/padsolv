@@ -16,7 +16,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: [
       { userAgent: "*", allow: "/" },
       { userAgent: "Google-Extended", allow: "/" },
-      { userAgent: ["GPTBot", "ClaudeBot"], disallow: "/" },
+      // Rule: never add an AI bot (GPTBot, ClaudeBot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User,
+      // PerplexityBot, ...) to a `disallow` rule. We want PADsolv to be known by AI models.
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
