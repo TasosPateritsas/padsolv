@@ -14,7 +14,7 @@ export function WorkPage() {
         <WorkHero />
         <WorkList kind="live" headingId="live-projects-heading" />
         <WorkList kind="upcoming" headingId="upcoming-projects-heading" />
-        <WorkClosingCta tone="dark" />
+        <WorkClosingCta />
       </main>
       <Footer variant="dark" />
     </>

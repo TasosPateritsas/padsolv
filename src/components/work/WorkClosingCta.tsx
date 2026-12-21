@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactElement } from "react";
 import { useLocale, useLocalizedPath } from "@/i18n/LocaleProvider";
 import { stagger, useReveal } from "@/lib/reveal";
 
@@ -35,5 +34,4 @@ function WorkClosingDark() {
   );
 }
 
-/** The `tone` prop is only here so `<WorkClosingCta tone="dark" />` in WorkPage.tsx still compiles; drop it there, then here. */
-export const WorkClosingCta: (props: { tone?: "dark" }) => ReactElement = WorkClosingDark;
+export const WorkClosingCta = WorkClosingDark;
