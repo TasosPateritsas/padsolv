@@ -79,8 +79,9 @@ export function Footer({ variant = "light", className }: { variant?: FooterVaria
       </div>
       <div className="site-footer-bottom">
         <div className="site-footer-inner site-footer-bar">
-          <p>
-            © {year} {site.name}. {t.footer.rights}
+          <p className="site-footer-copy">
+            <span className="site-footer-copy-part">© {year} {site.name}.</span>{" "}
+            <span className="site-footer-copy-part">{t.footer.rights}</span>
           </p>
           <p className="site-footer-legal">
             <Link href={hrefFor("/privacy")} className="site-footer-link">

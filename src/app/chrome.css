@@ -515,6 +515,16 @@
   font-size: 13px;
 }
 
+.site-footer-copy-part {
+  white-space: nowrap;
+}
+
+@media (max-width: 429px) {
+  .site-footer-copy-part {
+    display: block;
+  }
+}
+
 .site-footer-bar .site-footer-link {
   color: inherit;
   font-size: 13px;
@@ -615,6 +625,14 @@
 @media (max-width: 1279px) {
   .site-footer-bottom {
     padding-right: 64px;
+  }
+}
+
+/* The back-to-top button starts 68px from the right edge, so 52px + the 20px inner padding is enough on phones.
+   This leaves room for the Greek sentence (224px) at 320px and for the one-line copyright from 430px. */
+@media (max-width: 479px) {
+  .site-footer-bottom {
+    padding-right: 52px;
   }
 }
 
