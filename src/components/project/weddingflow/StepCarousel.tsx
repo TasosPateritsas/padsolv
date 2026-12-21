@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { WeddingflowCarouselStep } from "@/data/projectTypes";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { useReducedMotion } from "@/lib/reveal";
 
-const INTERVAL_MS = 3600;
 const FADE_MS = 450;
 
 export function StepCarousel({
@@ -25,17 +24,34 @@ export function StepCarousel({
   const { locale } = useLocale();
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Autoplay stops while the pointer is over the carousel, while it is off-screen and while the tab is hidden.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (reduced || paused || steps.length < 2) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % steps.length);
-      setProgressKey((key) => key + 1);
-    }, INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [paused, reduced, steps.length]);
+    const sync = () => setTabHidden(document.visibilityState === "hidden");
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+
+  const playing = !hovered && onScreen && !tabHidden;
+
+  // The progress bar is the clock: when its 3.6s run ends, the next step starts. Pausing the bar pauses the carousel.
+  const advance = () => {
+    setIndex((current) => (current + 1) % steps.length);
+    setProgressKey((key) => key + 1);
+  };
 
   const select = (next: number) => {
     setIndex(next);
@@ -47,9 +63,10 @@ export function StepCarousel({
 
   return (
     <div
+      ref={rootRef}
       className={`wf-carousel${flipped ? " is-flipped" : ""}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
       <div className="wf-carousel-media">
         <div className="wf-carousel-frame">
@@ -95,8 +112,14 @@ export function StepCarousel({
                   </span>
                   <span className="wf-carousel-step-text">
                     {item.label[locale]}
-                    {selected && !reduced ? (
-                      <span key={progressKey} className="wf-carousel-progress" aria-hidden />
+                    {selected && !reduced && steps.length > 1 ? (
+                      <span
+                        key={progressKey}
+                        className="wf-carousel-progress"
+                        style={{ animationPlayState: playing ? "running" : "paused" }}
+                        onAnimationEnd={advance}
+                        aria-hidden
+                      />
                     ) : null}
                   </span>
                 </button>

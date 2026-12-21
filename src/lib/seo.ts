@@ -24,6 +24,15 @@ export const siteCardAlt: Record<Locale, string> = {
   el: "PADsolv — Τρεις μηχανικοί. Ένα agency.",
 };
 
+// Alt text of a project's share card: `{Project} — {what we built} by PADsolv`. The card shows "Techne" in Latin
+// letters in both locales, so the alt does too.
+export function projectCardAlt(project: Project, locale: Locale) {
+  const name = project.slug === "techne" ? "Techne" : project.name[locale];
+  const built = project.meta?.share[locale];
+  if (!built) return siteCardAlt[locale];
+  return locale === "el" ? `${name} — ${built}, από τη ${site.name}` : `${name} — ${built} by ${site.name}`;
+}
+
 function titled(title: string): Metadata["title"] {
   if (title.startsWith("PADsolv —") || title.endsWith(" | PADsolv")) return { absolute: title };
   if (title.endsWith(" - PADsolv")) return title.slice(0, -" - PADsolv".length);
@@ -36,12 +45,15 @@ export async function buildPageMetadata({
   title,
   description,
   ogTitle,
+  imageAlt,
 }: {
   locale: Locale;
   path: PublicPath;
   title: string;
   description: string;
   ogTitle?: string;
+  /** Alt text of the share image, when it should differ from the site card's. */
+  imageAlt?: string;
 }): Promise<Metadata> {
   const canonical = localizePath(path, locale);
   const socialTitle = ogTitle ?? title;
@@ -49,7 +61,7 @@ export async function buildPageMetadata({
   // `twitter` does not inherit the root images, so every other page points at the site card of its locale.
   const ownImage = path === "/" || path.startsWith("/work/");
   const base = locale === "el" ? "/el" : "";
-  const alt = siteCardAlt[locale];
+  const alt = imageAlt ?? siteCardAlt[locale];
   const openGraphImages = ownImage
     ? undefined
     : [{ url: `${base}/opengraph-image`, width: 1200, height: 630, alt, type: "image/png" }];
@@ -107,6 +119,7 @@ export function teamMetadata(locale: Locale) {
     title: page.metaTitle,
     description: page.metaDescription,
     ogTitle: page.ogTitle,
+    imageAlt: page.imageAlt,
   });
 }
 

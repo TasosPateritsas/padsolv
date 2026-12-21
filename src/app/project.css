@@ -2,17 +2,17 @@
   background: var(--g-white);
 }
 
-@keyframes case-rise {
-  from { transform: translateY(24px); }
-  to { transform: none; }
+/* Hero entrance: the shared fade-in-up (gx-up-sm / gx-up-lg in motion.css). Pure CSS, so the text is there without JS. */
+.case-in {
+  animation: gx-up-sm 0.7s cubic-bezier(0.33, 1, 0.68, 1) both;
+  animation-delay: var(--gx-delay, 0s);
 }
 
-.case-in {
-  animation-name: case-rise;
-  animation-duration: 0.9s;
-  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-  animation-fill-mode: both;
-  animation-delay: var(--gx-delay, 0s);
+@media (min-width: 1024px) {
+  .case-in {
+    animation-name: gx-up-lg;
+    animation-duration: 1s;
+  }
 }
 
 .case-l1 {
@@ -156,6 +156,24 @@
 .case-showcase {
   background: var(--g-white);
   padding: 64px 0 56px;
+}
+
+/*
+ * 640px and up the laptop rests tilted, and CaseShowcase.tsx pulls the section up by the height the tilt adds
+ * (gap - laptop height * sin(angle)). These are the same numbers in CSS, so the server HTML and the hydrated page
+ * agree and nothing jumps. Stage width = the page column minus its padding; laptop = 90% of it at 16:10, plus a
+ * 36px bar. sin(1.2deg) = 0.0209 (tablet), sin(2deg) = 0.0349 (desktop).
+ */
+@media (min-width: 640px) {
+  .case-showcase {
+    padding-top: max(0px, calc(64px - 0.0209 * (36px + 0.5625 * (min(100vw, var(--layout-max)) - 40px))));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-showcase {
+    padding-top: 64px;
+  }
 }
 
 .case-stage {
@@ -815,15 +833,22 @@
 }
 
 .case-projects-end {
+  display: flex;
+  justify-content: center;
   border-top: 1px solid var(--g-border);
   padding: 40px 20px;
   background: var(--g-white);
-  text-align: right;
 }
 
 .case-projects-end a {
-  width: min(1240px, 100%);
-  justify-content: flex-end;
+  width: auto;
+  min-height: 44px;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  text-underline-offset: 4px;
 }
 
 .case-close {
@@ -1223,7 +1248,7 @@
   }
 
   .case-showcase {
-    padding-top: 6px;
+    padding-top: max(0px, calc(96px - 0.0349 * (36px + 0.5625 * (min(100vw, var(--layout-max)) - 96px))));
     padding-bottom: 80px;
   }
 
@@ -1510,6 +1535,12 @@
   }
 }
 
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .case-showcase {
+    padding-top: 96px;
+  }
+}
+
 /* ——— Weddingflow (package 9) ——— */
 
 .case-hero-row.is-wf {
@@ -1518,10 +1549,9 @@
   align-items: start;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .case-hero-row.is-wf {
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
   }
 }
 
@@ -1529,43 +1559,31 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .wf-hero-aside .wf-countdown {
+    margin-top: 10px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .wf-hero-aside {
+    margin-right: 64px;
+  }
 }
 
 @media (max-width: 1023px) {
   .case-page.is-weddingflow .case-rule {
     margin-top: 32px;
   }
-
-  .case-page.is-weddingflow .wf-hero-aside {
-    gap: 0;
-  }
-
-  .case-page.is-weddingflow .wf-product-badge {
-    margin-bottom: 32px;
-  }
-
-  .case-page.is-weddingflow .wf-notify-link {
-    margin-top: 14px;
-  }
-
-  .case-page.is-weddingflow .case-hero-row.is-wf {
-    row-gap: 32px;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .case-page.is-weddingflow .case-hero-row.is-wf {
-    row-gap: 15px;
-  }
 }
 
 .wf-product-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: block;
   width: fit-content;
-  margin: 0;
+  margin: 24px 0 0;
   padding: 10px 14px;
   border: 1px solid rgb(159 227 207 / 45%);
   border-radius: 6px;
@@ -1576,14 +1594,6 @@
   line-height: 1;
   text-transform: uppercase;
   text-align: center;
-}
-
-.wf-product-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--g-mint);
-  flex-shrink: 0;
 }
 
 .wf-countdown-label {
@@ -1632,6 +1642,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-top: 14px;
   color: var(--g-mint);
   font-size: 13px;
   font-weight: 500;
@@ -1696,6 +1707,12 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .wf-stat-value {
+    font-size: 30px;
+  }
 }
 
 .wf-stat-label {
@@ -2306,10 +2323,6 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .wf-stat-value {
-    font-size: 30px;
-  }
-
   .wf-flow .case-flow {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
@@ -2571,10 +2584,6 @@
     align-items: flex-start;
   }
 
-  .wf-product-badge {
-    text-align: center;
-  }
-
   .wf-countdown-unit {
     min-width: 56px;
   }
@@ -2774,7 +2783,7 @@
   .wf-timeline-dot.is-progress {
     left: calc((100% + 20px) / 3 + 28px);
     background: var(--g-brand);
-    box-shadow: 0 0 0 4px rgb(63 160 126 / 18%);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--g-brand) 18%, transparent);
   }
 
   .wf-timeline-dot.is-next {
@@ -2813,7 +2822,7 @@
 
   .wf-release.is-progress::before {
     background: var(--g-brand);
-    box-shadow: 0 0 0 4px rgb(63 160 126 / 18%);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--g-brand) 18%, transparent);
   }
 
   .wf-release.is-next::before {
