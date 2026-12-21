@@ -83,7 +83,7 @@ export function HomeOpening() {
         </div>
         <div className="home-opening-copy">
           <p className="home-opening-eyebrow">{locale === "el" ? "Καλώς ήρθατε στην PADsolv" : "Welcome to PADsolv"}</p>
-          <h1 aria-hidden={heroVisible}>{locale === "el" ? <>Από την ιδέα ως το launch. <strong>Μία ομάδα.</strong></> : <>From idea to launch. <strong>One team.</strong></>}</h1>
+          <p className="home-opening-title" aria-hidden={heroVisible}>{locale === "el" ? <>Από την ιδέα ως το launch. <strong>Μία ομάδα.</strong></> : <>From idea to launch. <strong>One team.</strong></>}</p>
           <div className="home-opening-row">
             <p>{locale === "el" ? "Websites, εφαρμογές και AI — σχεδιασμένα, χτισμένα και live κάτω από την ίδια στέγη." : "Websites, apps and AI — designed, built and launched under one roof."}</p>
             <a href="#home-opening-end">{locale === "el" ? "Γνωρίστε μας" : "Scroll to meet us"}<span aria-hidden>↓</span></a>

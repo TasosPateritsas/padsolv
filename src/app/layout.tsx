@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import type { CSSProperties } from "react";
 import { CursorFollower } from "@/components/CursorFollower";
 import { ScrollReset } from "@/components/ScrollReset";
-import { site } from "@/config/site";
+import { mainPhones, site } from "@/config/site";
 import { SITE_URL } from "@/lib/routes";
 import { isProductionIndexable } from "@/lib/indexing";
 import "./globals.css";
@@ -67,6 +67,14 @@ function organizationJsonLd(includeWebsite: boolean) {
         logo: new URL("/apple-icon.png", SITE_URL).href,
         description: "Software agency in Athens building websites, eshops, apps, AI agents and AI workflows.",
         email: site.email,
+        telephone: mainPhones[0]?.phone,
+        contactPoint: mainPhones.map((entry) => ({
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: entry.phone,
+          email: site.email,
+          availableLanguage: ["en", "el"],
+        })),
         address: {
           "@type": "PostalAddress",
           addressLocality: "Athens",

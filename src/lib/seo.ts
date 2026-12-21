@@ -38,6 +38,11 @@ export async function buildPageMetadata({
 }): Promise<Metadata> {
   const canonical = localizePath(path, locale);
   const socialTitle = ogTitle ?? title;
+  // Home and project pages have their own opengraph-image file. A page that sets `openGraph` does not inherit the
+  // root image, so every other page points at the site card explicitly.
+  const ownImage = path === "/" || path.startsWith("/work/");
+  const card = locale === "el" ? "/el/opengraph-image" : "/opengraph-image";
+  const images = ownImage ? undefined : [{ url: card, width: 1200, height: 630, alt: "PADsolv — Three engineers. One agency." }];
 
   return {
     title: titled(title),
@@ -58,11 +63,13 @@ export async function buildPageMetadata({
       siteName: site.name,
       title: socialTitle,
       description,
+      ...(images ? { images } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
+      ...(images ? { images: [card] } : {}),
     },
   };
 }

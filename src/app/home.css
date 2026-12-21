@@ -113,7 +113,7 @@
   text-transform: uppercase;
 }
 
-.home-opening-copy h1 {
+.home-opening-copy .home-opening-title {
   margin: 16px 0 0;
   color: var(--ink);
   font-size: clamp(30px, 4.1vw, 64px);
@@ -123,7 +123,7 @@
   white-space: nowrap;
 }
 
-.home-opening-copy h1 strong {
+.home-opening-copy .home-opening-title strong {
   color: var(--accent);
   font-weight: 600;
 }
@@ -196,7 +196,7 @@
     height: 66vh;
   }
 
-  .home-opening-copy h1 {
+  .home-opening-copy .home-opening-title {
     white-space: normal;
   }
 
@@ -223,7 +223,7 @@
     bottom: 32px;
   }
 
-  .home-opening-copy h1 {
+  .home-opening-copy .home-opening-title {
     font-size: clamp(30px, 8.6vw, 40px);
   }
 
