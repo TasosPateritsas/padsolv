@@ -147,44 +147,6 @@ main {
     linear-gradient(180deg, var(--g-light) 0%, var(--g-light) 45%, var(--g-light) 100%);
 }
 
-.fade-in {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.fade-in.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.fade-in-delay-1 {
-  transition-delay: 0.08s;
-}
-
-.fade-in-delay-2 {
-  transition-delay: 0.16s;
-}
-
-.fade-in-delay-3 {
-  transition-delay: 0.24s;
-}
-
-.fade-in-section {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 500ms ease-out,
-    transform 500ms ease-out;
-}
-
-.fade-in-section.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .offer-section {
   padding-inline: var(--layout-pad);
 }
@@ -229,7 +191,7 @@ main {
 
 .offer-card:hover .offer-card-badge,
 .offer-card:focus-visible .offer-card-badge {
-  background-color: var(--g-border);
+  background-color: color-mix(in srgb, var(--g-brand) 10%, var(--g-tint));
 }
 
 .see-all-services {
@@ -685,7 +647,7 @@ a:focus-visible .link-underline {
 
 .team-home-discipline {
   margin-top: 2px;
-  color: var(--g-meta);
+  color: var(--g-body);
   font-size: 12px;
 }
 
@@ -769,7 +731,7 @@ a:focus-visible .link-underline {
   }
 
   .cursor-follower[data-dark="true"] {
-    background-color: var(--g-brand);
+    background-color: var(--g-mint);
   }
 
   .cursor-follower[data-hover="true"] {
@@ -782,7 +744,7 @@ a:focus-visible .link-underline {
 
   .cursor-follower[data-hover="true"][data-dark="true"] {
     border: 0;
-    background-color: rgb(61 187 138 / 18%);
+    background-color: color-mix(in srgb, var(--g-mint) 18%, transparent);
   }
 }
 
@@ -795,15 +757,6 @@ a:focus-visible .link-underline {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .fade-in,
-  .fade-in.is-visible,
-  .fade-in-section,
-  .fade-in-section.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .offer-card,

@@ -169,7 +169,7 @@
 }
 
 .lang-switch-link {
-  color: var(--g-meta);
+  color: var(--g-body);
   transition: color 150ms ease;
 }
 
