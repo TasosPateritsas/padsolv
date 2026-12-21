@@ -6,7 +6,7 @@ import { Fragment, type CSSProperties } from "react";
 import { site } from "@/config/site";
 import { teamFaqs } from "@/data/teamFaq";
 import { teamHeroCopy } from "@/data/teamPage";
-import { teamMembers } from "@/data/team";
+import { memberRole, teamMembers } from "@/data/team";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { revealDelay } from "@/lib/reveal";
 import { absoluteUrl, localizePath, SITE_URL } from "@/lib/routes";
@@ -40,7 +40,7 @@ export function TeamHero() {
       ...teamMembers.map((member) => ({
         "@type": "Person",
         name: member.name,
-        jobTitle: member.jobTitle[locale],
+        jobTitle: memberRole(member, locale),
         worksFor: { "@id": `${SITE_URL}/#org` },
         email: member.email,
         sameAs: [member.github, member.linkedin],

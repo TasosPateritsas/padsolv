@@ -8,11 +8,10 @@ export type TeamMember = {
   name: string;
   shortName: Record<Locale, string>;
   initials: string;
-  /** Shown on profile cards (English in both languages today). */
+  /** English role, the fallback when roleByLocale has no entry. */
   role: string;
+  /** Localized role: single source for the home cards, the team profiles and the Person JSON-LD jobTitle. */
   roleByLocale?: Record<Locale, string>;
-  /** Localized job title for Person JSON-LD. */
-  jobTitle: Record<Locale, string>;
   discipline: Record<Locale, string>;
   bio: Record<Locale, string>;
   education: Record<Locale, string>;
@@ -41,10 +40,6 @@ export const teamMembers: readonly TeamMember[] = [
     initials: "DN",
     role: "Product design & delivery",
     roleByLocale: { en: "Product design & delivery", el: "Σχεδιασμός & παράδοση προϊόντος" },
-    jobTitle: {
-      en: "Product design & delivery",
-      el: "Σχεδιασμός προϊόντος & παράδοση",
-    },
     discipline: {
       en: "Electrical engineer",
       el: "Ηλεκτρολόγος μηχανικός",
@@ -87,10 +82,6 @@ export const teamMembers: readonly TeamMember[] = [
     initials: "PK",
     role: "Development",
     roleByLocale: { en: "Development", el: "Ανάπτυξη" },
-    jobTitle: {
-      en: "Development",
-      el: "Ανάπτυξη",
-    },
     discipline: {
       en: "Electrical engineer",
       el: "Ηλεκτρολόγος μηχανικός",
@@ -130,10 +121,6 @@ export const teamMembers: readonly TeamMember[] = [
     initials: "AP",
     role: "DevOps & deployment",
     roleByLocale: { en: "DevOps & deployment", el: "DevOps & deployment" },
-    jobTitle: {
-      en: "DevOps & deployment",
-      el: "DevOps & deploy",
-    },
     discipline: {
       en: "Electrical engineer",
       el: "Ηλεκτρολόγος μηχανικός",
@@ -168,6 +155,10 @@ export const teamMembers: readonly TeamMember[] = [
   },
 ];
 
+export function memberRole(member: TeamMember, locale: Locale) {
+  return member.roleByLocale?.[locale] ?? member.role;
+}
+
 export function phoneHref(phone: string) {
   return `tel:${phone.replace(/\s+/g, "")}`;
 }
@@ -177,7 +168,7 @@ export function phoneLabel(name: string, locale: Locale) {
 }
 
 export function emailLabel(name: string, locale: Locale) {
-  return locale === "el" ? `Στείλε email: ${name}` : `Email ${name}`;
+  return locale === "el" ? `Στείλτε email: ${name}` : `Email ${name}`;
 }
 
 export function socialLabel(name: string, network: "GitHub" | "LinkedIn", locale: Locale) {

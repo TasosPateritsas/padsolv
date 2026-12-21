@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { useLocale, useLocalizedPath } from "@/i18n/LocaleProvider";
 import { revealDelay, useReveal } from "@/lib/reveal";
 import { Mail, Phone } from "lucide-react";
-import { emailLabel, phoneHref, phoneLabel, socialLabel, teamMembers } from "@/data/team";
+import { emailLabel, memberRole, phoneHref, phoneLabel, socialLabel, teamMembers } from "@/data/team";
 
 function GitHubIcon() {
   return (
@@ -73,7 +73,7 @@ export function Team() {
 
             <div>
               <h3 className="team-home-name">{member.name}</h3>
-              <p className="team-home-role">{member.role}</p>
+              <p className="team-home-role">{memberRole(member, locale)}</p>
               <p className="team-home-discipline">{member.discipline[locale]}</p>
             </div>
 
