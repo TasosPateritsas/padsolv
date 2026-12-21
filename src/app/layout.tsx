@@ -27,8 +27,17 @@ const jetbrainsMono = localFont({
 const colorTokens = {
   "--g-dark": site.colors.dark,
   "--g-brand": site.colors.brand,
+  "--g-brand-hover": site.colors.brandHover,
   "--g-mint": site.colors.mint,
   "--g-light": site.colors.light,
+  "--g-tint": site.colors.tint,
+  "--g-tint-footer": site.colors.tintFooter,
+  "--g-tint-soft": site.colors.tintSoft,
+  "--g-white": site.colors.white,
+  "--g-heading": site.colors.heading,
+  "--g-body": site.colors.body,
+  "--g-meta": site.colors.meta,
+  "--g-border": site.colors.border,
 } as CSSProperties;
 
 const siteMetadata: Metadata = {

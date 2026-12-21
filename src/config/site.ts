@@ -33,8 +33,17 @@ export const site = {
   colors: {
     dark: "#0B3B30",
     brand: "#0F6E56",
+    brandHover: "#0C5C48",
     mint: "#9FE3CF",
     light: "#F7FAF8",
+    tint: "#E1F5EE",
+    tintFooter: "#DCF0E7",
+    tintSoft: "#EDF7F2",
+    white: "#FFFFFF",
+    heading: "#14181A",
+    body: "#5B6B66",
+    meta: "#71807B",
+    border: "#D8E0DC",
   },
   stats,
   booking: {
