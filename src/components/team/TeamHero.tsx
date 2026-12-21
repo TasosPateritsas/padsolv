@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 import { site } from "@/config/site";
+import { teamFaqs } from "@/data/teamFaq";
 import { teamHeroCopy } from "@/data/teamPage";
 import { teamMembers } from "@/data/team";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -16,6 +17,8 @@ export function TeamHero() {
   const home = { name: site.name, href: localizePath("/", locale) };
   const current = { name: t.nav.team, href: localizePath("/team", locale) };
   const crumbs = [home, current];
+  // Everyone on the team studied at the same university; the spec asks for the same `alumniOf` on each Person.
+  const alumniOf = { "@type": "CollegeOrUniversity", name: "Technical University of Crete" };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -28,6 +31,12 @@ export function TeamHero() {
           item: absoluteUrl(crumb.href),
         })),
       },
+      {
+        "@type": "AboutPage",
+        url: absoluteUrl(current.href),
+        name: t.teamPage.metaTitle,
+        about: { "@id": `${SITE_URL}/#org` },
+      },
       ...teamMembers.map((member) => ({
         "@type": "Person",
         name: member.name,
@@ -35,8 +44,18 @@ export function TeamHero() {
         worksFor: { "@id": `${SITE_URL}/#org` },
         email: member.email,
         sameAs: [member.github, member.linkedin],
+        alumniOf,
         ...(member.photo ? { image: absoluteUrl(member.photo) } : {}),
       })),
+      // Same data as the FAQ section renders (TeamFaq.tsx), in plain text. This is the only FAQPage on the site.
+      {
+        "@type": "FAQPage",
+        mainEntity: teamFaqs.map((item) => ({
+          "@type": "Question",
+          name: item.question[locale],
+          acceptedAnswer: { "@type": "Answer", text: item.answer[locale] },
+        })),
+      },
     ],
   };
 
