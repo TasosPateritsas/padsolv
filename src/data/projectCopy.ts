@@ -28,6 +28,7 @@ export const projectCopy = {
     next: "Next project",
     previousShot: "Previous project",
     nextShot: "Next project",
+    seeBuilt: "See what we've already built",
   },
   el: {
     visitLive: "Δείτε το site",
@@ -56,6 +57,7 @@ export const projectCopy = {
     next: "Επόμενο έργο",
     previousShot: "Προηγούμενο έργο",
     nextShot: "Επόμενο έργο",
+    seeBuilt: "Δείτε τι έχουμε ήδη φτιάξει",
   },
 } as const;
 

@@ -37,7 +37,8 @@ export function CaseShowcase({ project }: { project: Project }) {
       const flat = reduce.matches || !tablet.matches;
       section.classList.toggle("is-flat", flat || !desktop.matches);
       if (!tablet.matches) {
-        section.style.paddingTop = "64px";
+        // Phones: the stylesheet decides (64px, 70px on Weddingflow).
+        section.style.paddingTop = "";
         return;
       }
       if (reduce.matches) {

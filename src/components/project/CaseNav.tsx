@@ -94,7 +94,8 @@ export function CaseAllProjects() {
   return (
     <div className="case-projects-end">
       <Link href={hrefFor("/work")}>
-        {locale === "el" ? "Όλα τα έργα" : "All projects"}<span aria-hidden>→</span>
+        {caseCopy(locale).seeBuilt}
+        <span aria-hidden>→</span>
       </Link>
     </div>
   );

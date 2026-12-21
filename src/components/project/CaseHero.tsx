@@ -126,13 +126,14 @@ export function CaseHero({ project }: { project: Project }) {
             <p className="case-intro case-in" style={revealDelay(0.25)}>
               {project.intro[locale]}
             </p>
+            {wf ? (
+              <p className="wf-product-badge case-in" style={revealDelay(0.3)}>
+                {wf.productBadge[locale]}
+              </p>
+            ) : null}
           </div>
           {wf ? (
             <div className="wf-hero-aside case-in" style={revealDelay(0.35)}>
-              <p className="wf-product-badge">
-                <span className="wf-product-badge-dot" aria-hidden />
-                {wf.productBadge[locale]}
-              </p>
               <LaunchCountdown
                 launchAt={wf.launchAt}
                 label={wf.countdownLabel[locale]}
@@ -156,7 +157,7 @@ export function CaseHero({ project }: { project: Project }) {
               style={revealDelay(0.35)}
               href={project.liveUrl[locale]}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               {copy.visitLive}
               <svg className="case-live-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden>
