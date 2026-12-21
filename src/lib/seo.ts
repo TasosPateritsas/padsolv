@@ -17,6 +17,13 @@ const HOME = {
   },
 } as const;
 
+// Alt text of the site share card, one per locale. `src/app/opengraph-image.tsx` and `src/app/el/opengraph-image.tsx`
+// export the same strings as their `alt`, so the card and the page metadata can't drift apart.
+export const siteCardAlt: Record<Locale, string> = {
+  en: "PADsolv — Three engineers. One agency.",
+  el: "PADsolv — Τρεις μηχανικοί. Ένα agency.",
+};
+
 function titled(title: string): Metadata["title"] {
   if (title.startsWith("PADsolv —") || title.endsWith(" | PADsolv")) return { absolute: title };
   if (title.endsWith(" - PADsolv")) return title.slice(0, -" - PADsolv".length);
@@ -38,11 +45,15 @@ export async function buildPageMetadata({
 }): Promise<Metadata> {
   const canonical = localizePath(path, locale);
   const socialTitle = ogTitle ?? title;
-  // Home and project pages have their own opengraph-image file. A page that sets `openGraph` does not inherit the
-  // root image, so every other page points at the site card explicitly.
+  // Home and project pages have their own opengraph-image / twitter-image files. A page that sets `openGraph` or
+  // `twitter` does not inherit the root images, so every other page points at the site card of its locale.
   const ownImage = path === "/" || path.startsWith("/work/");
-  const card = locale === "el" ? "/el/opengraph-image" : "/opengraph-image";
-  const images = ownImage ? undefined : [{ url: card, width: 1200, height: 630, alt: "PADsolv — Three engineers. One agency." }];
+  const base = locale === "el" ? "/el" : "";
+  const alt = siteCardAlt[locale];
+  const openGraphImages = ownImage
+    ? undefined
+    : [{ url: `${base}/opengraph-image`, width: 1200, height: 630, alt, type: "image/png" }];
+  const twitterImages = ownImage ? undefined : [{ url: `${base}/twitter-image`, alt }];
 
   return {
     title: titled(title),
@@ -63,13 +74,13 @@ export async function buildPageMetadata({
       siteName: site.name,
       title: socialTitle,
       description,
-      ...(images ? { images } : {}),
+      ...(openGraphImages ? { images: openGraphImages } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      ...(images ? { images: [card] } : {}),
+      ...(twitterImages ? { images: twitterImages } : {}),
     },
   };
 }
