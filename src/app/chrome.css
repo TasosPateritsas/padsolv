@@ -79,13 +79,37 @@
   color: var(--ps-mint);
 }
 
+/* Only the width is clipped: overflow-y stays visible so the descender of the "p" is never cut off. */
+.padsolv-type {
+  display: inline-block;
+  overflow: clip visible;
+  vertical-align: bottom;
+}
+
 @keyframes ps-blink {
   50% { opacity: 0; }
 }
 
+@keyframes ps-type {
+  from { width: 0; }
+
+  /* 7 monospace characters, each 1ch minus the logo's -0.02em letter-spacing */
+  to { width: calc(7 * (1ch - 0.02em)); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* footer: blink 4 times, then stay solid */
   .padsolv-cursor {
-    animation: ps-blink 1.1s step-end infinite;
+    animation: ps-blink 1.1s step-end 4;
+  }
+
+  /* header: type the word, then blink 4 times, then stay solid */
+  .site-header .padsolv-type {
+    animation: ps-type 0.7s steps(7, end) 0.3s backwards;
+  }
+
+  .site-header .padsolv-cursor {
+    animation: ps-blink 1.1s step-end 1s 4;
   }
 }
 
