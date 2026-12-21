@@ -1,6 +1,7 @@
+import { siteCardAlt } from "@/lib/seo";
 import { ogContentType, ogSize, siteOgImage } from "@/lib/ogCard";
 
-export const alt = "PADsolv — Τρεις μηχανικοί. Ένα agency.";
+export const alt = siteCardAlt.el;
 export const size = ogSize;
 export const contentType = ogContentType;
 
