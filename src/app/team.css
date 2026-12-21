@@ -24,7 +24,6 @@
 }
 
 .team-hero-crumb a,
-.team-faq-ask,
 .team-cta-button,
 .team-profile-social,
 .team-story-message a {
@@ -858,6 +857,16 @@
   color: var(--g-brand);
   font-size: 15px;
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.team-faq-ask:hover,
+.team-faq-ask:focus-visible {
+  text-decoration-color: currentcolor;
 }
 
 .team-faq-list {
