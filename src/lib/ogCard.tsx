@@ -121,6 +121,8 @@ export function projectOgImage(project: Project, locale: Locale) {
               <div style={{ width: 8, height: 8, borderRadius: 8, background: "#C5CDC8" }} />
               <div style={{ width: 8, height: 8, borderRadius: 8, background: "#C5CDC8" }} />
             </div>
+            {/* Satori renders plain <img> only; next/image does not work in ImageResponse. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={desktop} alt="" width={760} height={362} style={{ objectFit: "cover", objectPosition: "top" }} />
           </div>
           <div
@@ -136,6 +138,7 @@ export function projectOgImage(project: Project, locale: Locale) {
               padding: 7,
             }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={mobile}
               alt=""

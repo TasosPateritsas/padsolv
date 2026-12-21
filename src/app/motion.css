@@ -1,10 +1,7 @@
 .gx-up {
   opacity: 0;
   transform: translateY(24px);
-  transition-property: opacity, transform, filter;
-  transition-duration: 0.7s;
-  transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-  transition-delay: var(--gx-delay-sm, var(--gx-delay, 0s));
+  transition: opacity 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--gx-delay-sm, var(--gx-delay, 0s)), transform 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--gx-delay-sm, var(--gx-delay, 0s)), filter 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--gx-delay-sm, var(--gx-delay, 0s));
 }
 
 .is-revealed .gx-up,

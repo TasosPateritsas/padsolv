@@ -12,7 +12,7 @@
   margin-top: var(--header-h);
   padding: 48px 20px 64px;
   background: #0b3b2e;
-  color: #ffffff;
+  color: #fff;
   text-align: center;
   overflow: hidden;
 }
@@ -22,7 +22,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url(/404-laptop.jpg) center / cover no-repeat;
+  background: url("/404-laptop.jpg") center / cover no-repeat;
   filter: grayscale(1) contrast(1.05);
 }
 
@@ -33,9 +33,9 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(11, 59, 46, 0.88) 0%,
-    rgba(11, 59, 46, 0.82) 50%,
-    rgba(11, 59, 46, 0.92) 100%
+    rgb(11 59 46 / 88%) 0%,
+    rgb(11 59 46 / 82%) 50%,
+    rgb(11 59 46 / 92%) 100%
   );
 }
 
@@ -55,7 +55,7 @@
 
 .nf-title {
   margin: 28px 0 0;
-  color: #ffffff;
+  color: #fff;
   font-size: clamp(1.7rem, 4.2vw + 0.55rem, 2.6rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -66,7 +66,7 @@
 .nf-text {
   max-width: 34em;
   margin: 18px 0 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgb(255 255 255 / 78%);
   font-size: 17px;
   font-weight: 400;
   line-height: 1.55;
@@ -87,7 +87,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: #fff;
   padding-inline: 16px;
   color: var(--g-dark);
   font-size: 14px;
@@ -101,7 +101,7 @@
 .nf-work {
   display: inline-flex;
   align-items: center;
-  color: #ffffff;
+  color: #fff;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;

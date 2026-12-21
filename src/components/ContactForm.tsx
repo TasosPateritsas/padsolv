@@ -48,7 +48,8 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const submitting = useRef(false);
-  const startedAt = useRef(Date.now());
+  // Lazy initialiser: runs once, so rendering stays pure. The server rejects submissions that arrive too fast.
+  const [startedAt] = useState(() => Date.now());
   const honeypot = useRef<HTMLInputElement>(null);
 
   function updateField(name: FieldName, value: string) {
@@ -108,7 +109,7 @@ export function ContactForm() {
         otherNeed: fields.category === "other" ? fields.otherNeed.trim() : undefined,
         description: fields.description.trim(),
         company_website: honeypot.current?.value ?? "",
-        startedAt: startedAt.current,
+        startedAt,
       });
       setStatus("success");
     } catch {

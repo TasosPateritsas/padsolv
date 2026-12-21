@@ -16,11 +16,12 @@
   --accent-muted: #d7ebe5;
   --accent-soft: #eef6f3;
   --bg: #f7faf8;
-  --bg-elevated: #ffffff;
+  --bg-elevated: #fff;
   --ink: #14181a;
   --ink-muted: #5b6b66;
   --border: #d8e0dc;
   --border-strong: #b8c5bf;
+
   /* Shared page widths. Header and footer use the same box as the content column. */
   --layout-max: 72rem;
   --layout-chrome: var(--layout-max);
@@ -59,7 +60,7 @@
   --color-g-mint: var(--g-mint);
   --color-g-light: var(--g-light);
   --font-sans: var(--font-inter);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, sfmono-regular, menlo, monospace;
 }
 
 html {
@@ -84,7 +85,7 @@ html {
   z-index: 80;
   transform: translateY(-160%);
   border-radius: 4px;
-  background: #ffffff;
+  background: #fff;
   padding: 8px 12px;
   color: var(--ink);
   font-size: 14px;
@@ -148,9 +149,9 @@ main {
 
 .bg-hero-mint {
   background:
-    radial-gradient(ellipse 70% 55% at 88% 18%, rgba(120, 196, 170, 0.38), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 12% 88%, rgba(15, 110, 86, 0.1), transparent 55%),
-    radial-gradient(ellipse 40% 35% at 70% 75%, rgba(180, 220, 205, 0.35), transparent 50%),
+    radial-gradient(ellipse 70% 55% at 88% 18%, rgb(120 196 170 / 38%), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 12% 88%, rgb(15 110 86 / 10%), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 70% 75%, rgb(180 220 205 / 35%), transparent 50%),
     linear-gradient(180deg, #f4faf7 0%, #f7faf8 45%, #f5f8f6 100%);
 }
 
@@ -231,7 +232,7 @@ main {
 .offer-card:hover,
 .offer-card:focus-visible {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(21, 32, 28, 0.08);
+  box-shadow: 0 10px 24px rgb(21 32 28 / 8%);
 }
 
 .offer-card:hover .offer-card-badge,
@@ -274,8 +275,8 @@ main {
   border-top: 1px solid #d8e0dc;
   border-bottom: 1px solid #d8e0dc;
   background:
-    radial-gradient(60% 50% at 8% 0, rgba(120, 196, 170, 0.32), transparent 60%),
-    radial-gradient(60% 50% at 92% 100%, rgba(120, 196, 170, 0.32), transparent 60%),
+    radial-gradient(60% 50% at 8% 0, rgb(120 196 170 / 32%), transparent 60%),
+    radial-gradient(60% 50% at 92% 100%, rgb(120 196 170 / 32%), transparent 60%),
     linear-gradient(#f4faf7, #f7faf8);
 }
 
@@ -284,8 +285,8 @@ main {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(15, 110, 86, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 110, 86, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(15 110 86 / 7%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 110 86 / 7%) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: 0 100%, 0 100%;
   -webkit-mask-image:
@@ -306,7 +307,7 @@ main {
   position: relative;
   overflow: hidden;
   background: #0b3b30;
-  color: #ffffff;
+  color: #fff;
 }
 
 .work-hero-grid {
@@ -314,19 +315,19 @@ main {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, #000 0%, transparent 80%);
   mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, #000 0%, transparent 80%);
 }
 
 .work-showcase {
-  background: linear-gradient(#0b3b30 0 42%, #ffffff 42% 100%);
+  background: linear-gradient(#0b3b30 0 42%, #fff 42% 100%);
 }
 
 .link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
+  background-image: linear-gradient(currentcolor, currentcolor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
@@ -382,7 +383,7 @@ a:focus-visible .link-underline {
 .work-showcase-stage {
   border-radius: 16px;
   padding: clamp(28px, 5vw, 72px) clamp(28px, 6vw, 96px) clamp(40px, 6vw, 88px);
-  box-shadow: 0 40px 80px -48px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 40px 80px -48px rgb(0 0 0 / 60%);
 }
 
 .work-selected-frame,
@@ -425,9 +426,9 @@ a:focus-visible .link-underline {
 
 .contact-teaser {
   background:
-    radial-gradient(ellipse 70% 55% at 88% 12%, rgba(120, 196, 170, 0.38), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 8% 92%, rgba(8, 80, 65, 0.1), transparent 55%),
-    radial-gradient(ellipse 40% 35% at 62% 78%, rgba(180, 220, 205, 0.35), transparent 50%),
+    radial-gradient(ellipse 70% 55% at 88% 12%, rgb(120 196 170 / 38%), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 8% 92%, rgb(8 80 65 / 10%), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 62% 78%, rgb(180 220 205 / 35%), transparent 50%),
     linear-gradient(180deg, #f4faf7 0%, #f7faf8 48%, #f5f8f6 100%);
 }
 
@@ -438,7 +439,7 @@ a:focus-visible .link-underline {
   border-radius: 8px;
   background-color: #0f6e56;
   padding: 16px 34px;
-  color: #ffffff;
+  color: #fff;
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1;
@@ -448,7 +449,7 @@ a:focus-visible .link-underline {
 .contact-teaser-cta:hover,
 .contact-teaser-cta:focus-visible {
   background-color: #0c5c48;
-  color: #ffffff;
+  color: #fff;
 }
 
 .contact-direct-link {
@@ -478,14 +479,14 @@ a:focus-visible .link-underline {
 
 .btn-primary {
   background-color: #0f6e56;
-  color: #ffffff;
+  color: #fff;
   transition: background-color 150ms ease-out;
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
   background-color: #0c5c48;
-  color: #ffffff;
+  color: #fff;
 }
 
 .back-to-top {
@@ -501,7 +502,7 @@ a:focus-visible .link-underline {
   border: none;
   border-radius: 50%;
   background-color: #0f6e56;
-  color: #ffffff;
+  color: #fff;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -535,11 +536,11 @@ a:focus-visible .link-underline {
 }
 
 .back-to-top-track {
-  stroke: rgba(255, 255, 255, 0.3);
+  stroke: rgb(255 255 255 / 30%);
 }
 
 .back-to-top-progress {
-  stroke: #ffffff;
+  stroke: #fff;
   stroke-linecap: round;
 }
 
@@ -558,7 +559,7 @@ a:focus-visible .link-underline {
 
 .btn-primary-glow:hover,
 .btn-primary-glow:focus-visible {
-  box-shadow: 0 0 0 5px rgba(15, 110, 86, 0.35);
+  box-shadow: 0 0 0 5px rgb(15 110 86 / 35%);
 }
 
 @keyframes hero-rise {
@@ -566,6 +567,7 @@ a:focus-visible .link-underline {
     opacity: 0;
     transform: translateY(1.25rem);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -605,8 +607,7 @@ a:focus-visible .link-underline {
     align-content: start;
     justify-self: stretch;
     max-width: none;
-    column-gap: 28px;
-    row-gap: 14px;
+    gap: 14px 28px;
   }
 
   .team-home-card > .team-home-photo {
@@ -640,7 +641,7 @@ a:focus-visible .link-underline {
   align-items: start;
   border: 1px solid var(--border);
   border-radius: 0;
-  background: #ffffff;
+  background: #fff;
   padding: 18px;
 }
 
@@ -784,12 +785,12 @@ a:focus-visible .link-underline {
     width: 44px;
     height: 44px;
     border: 0;
-    background-color: rgba(15, 110, 86, 0.15);
+    background-color: rgb(15 110 86 / 15%);
   }
 
   .cursor-follower[data-hover="true"][data-dark="true"] {
     border: 0;
-    background-color: rgba(61, 187, 138, 0.18);
+    background-color: rgb(61 187 138 / 18%);
   }
 }
 

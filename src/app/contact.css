@@ -18,7 +18,7 @@
 
 .contact-hero {
   background-color: var(--g-dark);
-  color: #ffffff;
+  color: #fff;
   padding-block: calc(64px + 56px) 56px;
 }
 
@@ -31,7 +31,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgb(255 255 255 / 60%);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
@@ -42,11 +42,11 @@
 }
 
 .contact-breadcrumb a:focus-visible {
-  color: #ffffff;
+  color: #fff;
 }
 
 .contact-breadcrumb-sep {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgb(255 255 255 / 35%);
 }
 
 .contact-hero-grid {
@@ -57,7 +57,7 @@
 
 .contact-hero-title {
   max-width: 620px;
-  color: #ffffff;
+  color: #fff;
   font-size: clamp(2.4rem, 4vw, 3.5rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -65,7 +65,7 @@
 }
 
 .contact-hero-intro {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgb(255 255 255 / 78%);
   font-size: 18px;
   line-height: 1.6;
 }
@@ -78,7 +78,7 @@
 .ways-rule {
   height: 1px;
   margin-block: 28px 40px;
-  background-color: rgba(15, 110, 86, 0.18);
+  background-color: rgb(15 110 86 / 18%);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 2.4s linear 0.2s;
@@ -108,8 +108,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  border: 1px solid rgba(15, 110, 86, 0.14);
-  background-color: #ffffff;
+  border: 1px solid rgb(15 110 86 / 14%);
+  background-color: #fff;
   padding: 28px;
   color: var(--ink);
 }
@@ -222,7 +222,7 @@
   width: 100%;
   border: 1px solid #d1dbd7;
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: #fff;
   color: var(--ink);
   font-size: 15px;
   outline: none;
@@ -291,7 +291,7 @@
   gap: 8px;
   border: 1px solid #d1dbd7;
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: #fff;
   padding: 20px 12px 6px;
   color: var(--ink);
   font-size: 15px;
@@ -336,9 +336,9 @@
   list-style: none;
   border: 1px solid #d1dbd7;
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: #fff;
   padding: 4px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
 }
 
 .category-option {
@@ -382,7 +382,7 @@
   border-radius: 6px;
   background-color: var(--g-brand);
   padding-inline: 20px;
-  color: #ffffff;
+  color: #fff;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -404,8 +404,8 @@
 .contact-spinner {
   width: 14px;
   height: 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #ffffff;
+  border: 1.5px solid rgb(255 255 255 / 35%);
+  border-top-color: #fff;
   border-radius: 50%;
   animation: contact-spin 0.7s linear infinite;
 }
@@ -478,7 +478,7 @@
   overflow: hidden;
   background-color: var(--g-dark);
   padding-block: 64px 72px;
-  color: #ffffff;
+  color: #fff;
   text-align: center;
 }
 
@@ -534,8 +534,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgb(255 255 255 / 40%);
+  background-color: rgb(255 255 255 / 8%);
   backdrop-filter: blur(4px);
   font-size: 22px;
   font-weight: 600;
@@ -554,7 +554,7 @@
   left: calc(50% + 28px);
   width: calc(100% + 40px - 56px);
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.35);
+  background-color: rgb(255 255 255 / 35%);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 1s linear;
@@ -591,7 +591,7 @@
 .how-step-body {
   max-width: 240px;
   margin: 8px auto 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(255 255 255 / 72%);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -639,8 +639,8 @@
   display: flex;
   height: 100%;
   flex-direction: column;
-  border: 1px solid rgba(15, 110, 86, 0.14);
-  background-color: #ffffff;
+  border: 1px solid rgb(15 110 86 / 14%);
+  background-color: #fff;
   padding: 20px 22px;
 }
 
@@ -683,7 +683,7 @@
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  border-top: 1px solid rgba(15, 110, 86, 0.14);
+  border-top: 1px solid rgb(15 110 86 / 14%);
   padding-top: 12px;
   color: var(--ink-muted);
   font-size: 13px;
@@ -726,12 +726,12 @@
 .review-page-button[aria-current="page"] {
   border-color: var(--g-brand);
   background-color: var(--g-brand);
-  color: #ffffff;
+  color: #fff;
 }
 
 .review-page-arrow {
-  border: 1px solid rgba(15, 110, 86, 0.14);
-  background-color: #ffffff;
+  border: 1px solid rgb(15 110 86 / 14%);
+  background-color: #fff;
   color: var(--g-brand);
 }
 
@@ -761,7 +761,7 @@
   margin-top: 16px;
   border: 1px solid var(--g-brand);
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: #fff;
   padding: 11px 22px;
   color: var(--g-brand);
   font-size: 15px;
@@ -785,7 +785,7 @@
 
 .contact-band {
   overflow-x: clip;
-  background-color: #ffffff;
+  background-color: #fff;
   padding-block: 24px 64px;
 }
 
@@ -833,11 +833,11 @@
   overflow: hidden;
   background-color: var(--g-dark);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
   background-size: 18px 18px;
   padding: 48px 24px 64px;
-  color: #ffffff;
+  color: #fff;
   text-align: center;
 }
 
@@ -866,7 +866,7 @@
 .stat-note {
   max-width: 260px;
   margin: 8px auto 0;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgb(255 255 255 / 75%);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -907,7 +907,7 @@
   left: 0;
   width: 20px;
   height: 20px;
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid #fff;
   border-radius: 999px;
   transition: transform 300ms ease;
 }
@@ -930,15 +930,15 @@
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgb(255 255 255 / 60%);
   transition:
     background-color 300ms ease,
     box-shadow 300ms ease;
 }
 
 .stat-dot.is-active {
-  background-color: #ffffff;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  background-color: #fff;
+  box-shadow: 0 0 6px rgb(255 255 255 / 90%);
 }
 
 @media (max-width: 640px) {
@@ -1139,11 +1139,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .contact-breadcrumb a:hover {
-    color: #ffffff;
+    color: #fff;
   }
 
   .ways-card.is-link:hover {
-    border-color: rgba(15, 110, 86, 0.5);
+    border-color: rgb(15 110 86 / 50%);
   }
 
   .ways-card.is-link:hover .cta-arrow {
@@ -1159,13 +1159,13 @@
   }
 
   .review-page-button:hover:not([aria-current="page"]) {
-    border-color: rgba(15, 110, 86, 0.14);
-    background-color: #ffffff;
+    border-color: rgb(15 110 86 / 14%);
+    background-color: #fff;
   }
 
   .review-leave-cta:hover {
     background-color: var(--g-brand);
-    color: #ffffff;
+    color: #fff;
   }
 
   .review-see-all:hover {
@@ -1197,7 +1197,7 @@
 
 .review-leave-cta:focus-visible {
   background-color: var(--g-brand);
-  color: #ffffff;
+  color: #fff;
 }
 
 @keyframes contact-spin {
@@ -1245,15 +1245,15 @@
   width: min(440px, calc(100vw - 32px));
   margin: auto;
   padding: 28px;
-  border: 1px solid rgba(15, 110, 86, 0.18);
+  border: 1px solid rgb(15 110 86 / 18%);
   border-radius: 8px;
-  background: #ffffff;
+  background: #fff;
   color: #14181a;
-  box-shadow: 0 24px 60px rgba(11, 59, 48, 0.22);
+  box-shadow: 0 24px 60px rgb(11 59 48 / 22%);
 }
 
 .consent-dialog::backdrop {
-  background: rgba(11, 59, 48, 0.45);
+  background: rgb(11 59 48 / 45%);
 }
 
 .consent-title {
@@ -1296,11 +1296,11 @@
 .consent-accept {
   border: 1px solid var(--g-brand);
   background: var(--g-brand);
-  color: #ffffff;
+  color: #fff;
 }
 
 .consent-cancel {
-  border: 1px solid rgba(15, 110, 86, 0.28);
+  border: 1px solid rgb(15 110 86 / 28%);
   background: transparent;
   color: var(--g-brand);
 }

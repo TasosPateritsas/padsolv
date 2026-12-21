@@ -5,7 +5,7 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -135,7 +135,7 @@
   gap: 24px;
   margin-top: 28px;
   padding-top: 16px;
-  border-top: 1px solid rgba(20, 24, 26, 0.12);
+  border-top: 1px solid rgb(20 24 26 / 12%);
 }
 
 .home-opening-row p {
@@ -163,7 +163,7 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid rgba(15, 110, 86, 0.35);
+  border: 1px solid rgb(15 110 86 / 35%);
   border-radius: 50%;
   animation: opening-bounce 1.8s ease-in-out infinite;
 }
@@ -263,7 +263,7 @@
   position: relative;
   overflow: hidden;
   background: var(--g-dark);
-  color: #ffffff;
+  color: #fff;
 }
 
 .home-stats-grid {
@@ -320,7 +320,7 @@
 
 .home-stat-value {
   margin: 0;
-  color: #ffffff;
+  color: #fff;
   font-size: 40px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -530,7 +530,7 @@
   gap: 32px;
   margin-top: 44px;
   padding-top: 28px;
-  border-top: 1px solid rgba(15, 110, 86, 0.15);
+  border-top: 1px solid rgb(15 110 86 / 15%);
 }
 
 .home-hero-lead {
@@ -713,7 +713,7 @@
   height: 100%;
   flex-direction: column;
   border: 1px solid var(--border);
-  background: #ffffff;
+  background: #fff;
   transition-property: transform, box-shadow, border-color;
   transition-duration: 250ms;
   transition-timing-function: ease-out;
@@ -840,7 +840,7 @@
   height: 100%;
   flex-direction: column;
   border: 1px solid var(--border);
-  background: #ffffff;
+  background: #fff;
   color: inherit;
   transition-property: border-color;
   transition-duration: 250ms;
@@ -867,10 +867,7 @@
 }
 
 .home-work-card.is-large .home-work-browser {
-  top: 14%;
-  right: -6%;
-  bottom: auto;
-  left: 10%;
+  inset: 14% -6% auto 10%;
 }
 
 .home-work-card.is-small .home-work-browser.is-left {
@@ -887,7 +884,7 @@
 
 .home-work-browser-frame {
   border: 1px solid rgb(0 0 0 / 8%);
-  background: #ffffff;
+  background: #fff;
   box-shadow: 0 28px 56px -22px rgb(20 30 28 / 45%);
   transition-property: transform, box-shadow;
   transition-duration: 550ms;
@@ -1066,35 +1063,23 @@
   }
 
   .home-work-card.is-small .home-work-browser.is-right {
-    top: 12%;
-    right: auto;
-    bottom: auto;
-    left: 4%;
+    inset: 12% auto auto 4%;
     width: 76%;
   }
 
   .home-work-card.is-small .home-work-phone.is-right {
-    top: 13%;
-    right: 4%;
-    bottom: auto;
-    left: auto;
+    inset: 13% 4% auto auto;
     width: 22%;
     height: auto;
   }
 
   .home-work-card.is-small .home-work-browser.is-left {
-    top: 12%;
-    right: auto;
-    bottom: auto;
-    left: 30%;
+    inset: 12% auto auto 30%;
     width: 72%;
   }
 
   .home-work-card.is-small .home-work-phone.is-left {
-    top: 30%;
-    right: auto;
-    bottom: auto;
-    left: 4%;
+    inset: 30% auto auto 4%;
     width: 31%;
     height: auto;
   }
@@ -1262,8 +1247,8 @@
   grid-template-columns: 1fr;
   border-top: 1px solid #e6ece9;
   background:
-    radial-gradient(40% 60% at 100% 0, rgba(120, 196, 170, 0.32), transparent 60%),
-    rgb(247, 250, 248);
+    radial-gradient(40% 60% at 100% 0, rgb(120 196 170 / 32%), transparent 60%),
+    rgb(247 250 248);
   overflow: hidden;
 }
 
@@ -1274,8 +1259,8 @@
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(90deg, rgba(15, 110, 86, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(15, 110, 86, 0.07) 1px, transparent 1px);
+    linear-gradient(90deg, rgb(15 110 86 / 7%) 1px, transparent 1px),
+    linear-gradient(rgb(15 110 86 / 7%) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: 0 0;
   -webkit-mask-image: radial-gradient(45% 80% at 100% 0, #000, transparent 75%);
@@ -1400,7 +1385,7 @@
   height: 8px;
   border-radius: 50%;
   background: #0b3b30;
-  box-shadow: 0 0 0 0 rgba(143, 211, 182, 0.55);
+  box-shadow: 0 0 0 0 rgb(143 211 182 / 55%);
   animation: home-upcoming-pulse 1.8s ease-out infinite;
 }
 
@@ -1419,13 +1404,15 @@
 
 @keyframes home-upcoming-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(143, 211, 182, 0.55);
+    box-shadow: 0 0 0 0 rgb(143 211 182 / 55%);
   }
+
   70% {
-    box-shadow: 0 0 0 7px rgba(143, 211, 182, 0);
+    box-shadow: 0 0 0 7px rgb(143 211 182 / 0%);
   }
+
   100% {
-    box-shadow: 0 0 0 0 rgba(143, 211, 182, 0);
+    box-shadow: 0 0 0 0 rgb(143 211 182 / 0%);
   }
 }
 
@@ -1468,7 +1455,7 @@
   position: relative;
   overflow: hidden;
   background: var(--g-dark);
-  color: #ffffff;
+  color: #fff;
 }
 
 .home-contact-grid {
@@ -1508,7 +1495,7 @@
 
 .home-contact-title {
   margin: 12px 0 0;
-  color: #ffffff;
+  color: #fff;
   font-size: 38px;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -1522,7 +1509,7 @@
   justify-content: center;
   margin-top: 32px;
   border-radius: 6px;
-  background: #ffffff;
+  background: #fff;
   padding: 0 22px;
   color: var(--g-dark);
   font-size: 15px;
@@ -1582,7 +1569,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #ffffff;
+  color: #fff;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
@@ -1630,8 +1617,6 @@
   .home-work-card.is-small .home-work-browser.is-right {
     position: absolute;
     inset: auto;
-    right: auto;
-    bottom: auto;
     left: 4%;
     top: 12%;
     width: 74%;
@@ -1644,8 +1629,6 @@
   .home-work-phone.is-right {
     position: absolute;
     inset: auto;
-    bottom: auto;
-    left: auto;
     top: 13%;
     right: 4%;
     width: 22%;
