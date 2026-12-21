@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+/** Last scroll position per page, keyed by path + query (Next's history.state carries no per-entry key). */
 const positions = new Map<string, number>();
 
-function historyKey() {
-  const state = history.state as { key?: string } | null;
-  return state?.key ?? "root";
+function pageKey() {
+  return window.location.pathname + window.location.search;
 }
 
 function scrollToHash() {
@@ -20,16 +20,26 @@ function scrollToHash() {
 
 export function ScrollReset() {
   const pathname = usePathname();
+  const renderedPath = useRef(pathname);
   const fromPop = useRef(false);
+  const restoreY = useRef(0);
+  /** True between a Back/Forward navigation and the restore, so the old page's scroll is not saved under the new key. */
+  const frozen = useRef(false);
   const skipFirst = useRef(true);
 
   useEffect(() => {
     const previous = history.scrollRestoration;
     history.scrollRestoration = "manual";
 
-    const save = () => positions.set(historyKey(), window.scrollY);
+    const save = () => {
+      if (!frozen.current) positions.set(pageKey(), window.scrollY);
+    };
     const onPop = () => {
+      // Hash-only or query-only changes keep the same page, so there is nothing to restore.
+      if (window.location.pathname === renderedPath.current) return;
+      restoreY.current = positions.get(pageKey()) ?? 0;
       fromPop.current = true;
+      frozen.current = true;
     };
 
     save();
@@ -43,45 +53,53 @@ export function ScrollReset() {
   }, []);
 
   useEffect(() => {
+    renderedPath.current = pathname;
     if (skipFirst.current) {
       skipFirst.current = false;
       return;
     }
 
-    if (fromPop.current) {
-      fromPop.current = false;
-      if (window.location.hash) {
-        scrollToHash();
-        return;
-      }
-      const y = positions.get(historyKey()) ?? 0;
-      window.scrollTo(0, y);
-      const frame = window.requestAnimationFrame(() => window.scrollTo(0, y));
-      return () => window.cancelAnimationFrame(frame);
-    }
-
-    if (window.location.hash) {
-      scrollToHash();
-      return;
-    }
-
-    window.scrollTo(0, 0);
-    const started = performance.now();
     let userMoved = false;
     let frame = 0;
     const stopPin = () => {
       userMoved = true;
     };
-    const pin = (now: number) => {
-      if (userMoved || now - started > 1200) return;
-      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    // Keep the target position for a moment: late layout (images, sticky sections) can move the page.
+    const pinTo = (y: number) => {
+      window.scrollTo(0, y);
+      const started = performance.now();
+      const pin = (now: number) => {
+        if (userMoved || now - started > 1200) {
+          frozen.current = false;
+          return;
+        }
+        if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+        frame = window.requestAnimationFrame(pin);
+      };
+      window.addEventListener("wheel", stopPin, { passive: true });
+      window.addEventListener("touchmove", stopPin, { passive: true });
       frame = window.requestAnimationFrame(pin);
     };
-    window.addEventListener("wheel", stopPin, { passive: true });
-    window.addEventListener("touchmove", stopPin, { passive: true });
-    frame = window.requestAnimationFrame(pin);
+
+    if (fromPop.current) {
+      fromPop.current = false;
+      if (window.location.hash) {
+        frozen.current = false;
+        scrollToHash();
+        return;
+      }
+      pinTo(restoreY.current);
+    } else {
+      if (window.location.hash) {
+        scrollToHash();
+        return;
+      }
+      pinTo(0);
+    }
+
     return () => {
       window.cancelAnimationFrame(frame);
+      frozen.current = false;
       window.removeEventListener("wheel", stopPin);
       window.removeEventListener("touchmove", stopPin);
     };
