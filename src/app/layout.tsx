@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { headers } from "next/headers";
@@ -46,6 +46,8 @@ const siteMetadata: Metadata = {
   creator: site.name,
 };
 
+export const viewport: Viewport = { themeColor: site.colors.brand };
+
 export async function generateMetadata(): Promise<Metadata> {
   const indexable = await isProductionIndexable();
 
@@ -65,6 +67,7 @@ function organizationJsonLd(includeWebsite: boolean) {
         name: site.name,
         url: site.url,
         logo: new URL("/apple-icon.png", SITE_URL).href,
+        image: new URL("/opengraph-image", SITE_URL).href,
         description: "Software agency in Athens building websites, eshops, apps, AI agents and AI workflows.",
         email: site.email,
         telephone: mainPhones[0]?.phone,
