@@ -442,11 +442,6 @@
   padding-bottom: 48px;
 }
 
-.site-footer-logo {
-  font-size: 30px;
-  line-height: 1;
-}
-
 .site-footer-location {
   margin-top: 12px;
   color: var(--ink-muted);
