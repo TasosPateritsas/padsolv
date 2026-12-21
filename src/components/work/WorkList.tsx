@@ -114,11 +114,15 @@ function WorkPager({
   onPage: (page: number) => void;
 }) {
   const { t } = useLocale();
-  if (count < 2) return null;
+  const [ref, on] = useReveal<HTMLElement>();
   const current = page + 1;
 
   return (
-    <nav className="work-pages" aria-label={t.workPage.pagesLabel}>
+    <nav
+      ref={ref}
+      className={on ? "work-pages gx-up is-revealed" : "work-pages gx-up"}
+      aria-label={t.workPage.pagesLabel}
+    >
       <button
         type="button"
         className="work-page-arrow"
@@ -203,7 +207,7 @@ export function WorkList({ kind, headingId }: { kind: WorkKind; headingId: strin
             ))}
           </ul>
         </div>
-        <WorkPager page={safePage} count={count} onPage={go} />
+        {count > 1 ? <WorkPager page={safePage} count={count} onPage={go} /> : null}
       </div>
     </section>
   );
