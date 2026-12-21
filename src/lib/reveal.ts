@@ -18,20 +18,40 @@ export function useReducedMotion() {
   );
 }
 
-/** Reveals a `.gx-up` group once, when `threshold` of the observed element is visible. */
+/**
+ * Reveals a `.gx-up` group once, when `threshold` of the observed element is visible.
+ *
+ * The server HTML is already revealed, so text never waits for JavaScript. Once the page is running,
+ * only groups still below the screen are hidden, out of sight, and they animate in on scroll.
+ *
+ * Returns `[ref, revealed, animated]`. `animated` turns true when a hidden group comes in: use it to
+ * start counters, because `revealed` is true from the start.
+ */
 export function useReveal<T extends Element>(threshold = 0.15, rootMargin?: string) {
   const ref = useRef<T>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [phase, setPhase] = useState<"static" | "hidden" | "animated">("static");
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || window.matchMedia(REDUCED_MOTION).matches) return;
 
+    let hidden = false;
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setRevealed(true);
+        if (!entry) return;
+        if (!hidden) {
+          // First report: leave alone anything the visitor can already see or has scrolled past.
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            observer.disconnect();
+            return;
+          }
+          hidden = true;
+          setPhase("hidden");
+          return;
+        }
+        if (!entry.isIntersecting) return;
+        setPhase("animated");
         observer.disconnect();
       },
       {
@@ -43,7 +63,7 @@ export function useReveal<T extends Element>(threshold = 0.15, rootMargin?: stri
     return () => observer.disconnect();
   }, [threshold, rootMargin]);
 
-  return [ref, revealed] as const;
+  return [ref, phase !== "hidden", phase === "animated"] as const;
 }
 
 /** Entrance delay in seconds; `mobile` applies below 1024px. */

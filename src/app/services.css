@@ -356,7 +356,11 @@
   }
 
   .service-actions .services-primary {
-    padding-inline: 12px;
+    width: 100%;
+    max-width: none;
+    padding-inline: 8px;
+    text-align: center;
+    white-space: normal;
   }
 
   .services-chips {
@@ -374,6 +378,13 @@
     min-height: 44px;
     text-align: center;
     white-space: normal;
+  }
+}
+
+/* Keeps the Greek label on one line at 360px. */
+@media (max-width: 374px) {
+  .service-actions .services-primary {
+    font-size: 14px;
   }
 }
 

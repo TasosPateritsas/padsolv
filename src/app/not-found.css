@@ -8,9 +8,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100svh - var(--header-h));
-  margin-top: var(--header-h);
-  padding: 48px 20px 64px;
+  min-height: 100svh;
+
+  /* The header is fixed and transparent at the top, so the dark hero has to sit behind it. */
+  padding: calc(var(--header-h) + 48px) 20px 64px;
   background: var(--g-dark);
   color: var(--g-white);
   text-align: center;

@@ -73,7 +73,7 @@ export function CaseResults({ project }: { project: Project }) {
   const copy = caseCopy(locale);
   const results = project.results;
   const [mode, setMode] = useState<"desktop" | "mobile">("desktop");
-  const [ref, on] = useReveal<HTMLElement>(0.15, caseRevealMargin);
+  const [ref, on, animated] = useReveal<HTMLElement>(0.15, caseRevealMargin);
   if (!results || !resultsArePublishable(results.desktop, results.mobile)) return null;
   const scores: ScoreSet = results[mode];
 
@@ -115,9 +115,9 @@ export function CaseResults({ project }: { project: Project }) {
                     key={`${mode}-${metric}`}
                     value={value}
                     metric={metric}
-                    playKey={`${mode}-${on}`}
+                    playKey={`${mode}-${animated}`}
                     delay={index * 0.1}
-                    active={on}
+                    active={animated}
                   />
                   <span className="case-score-unit" aria-hidden>
                     {metric === "lcp" ? "s" : "/100"}

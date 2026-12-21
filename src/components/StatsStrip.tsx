@@ -36,7 +36,7 @@ function StatCell({ stat, active, delayMs }: { stat: Stat; active: boolean; dela
     };
   }, [active, delayMs, reduced, stat.value]);
 
-  const shown = reduced ? stat.value : value;
+  const shown = reduced || !active ? stat.value : value;
 
   return (
     <div
@@ -65,7 +65,7 @@ function StatCell({ stat, active, delayMs }: { stat: Stat; active: boolean; dela
 
 export function StatsStrip() {
   const { locale } = useLocale();
-  const [ref, revealed] = useReveal<HTMLElement>(0.2);
+  const [ref, revealed, animated] = useReveal<HTMLElement>(0.2);
   const reduced = useReducedMotion();
 
   return (
@@ -77,7 +77,7 @@ export function StatsStrip() {
       <div className="home-stats-grid" aria-hidden />
       <div className="wrap-hero home-stats-inner">
         {site.stats.map((stat, index) => (
-          <StatCell key={stat.id} stat={stat} active={revealed} delayMs={reduced ? 0 : index * 120} />
+          <StatCell key={stat.id} stat={stat} active={animated} delayMs={reduced ? 0 : index * 120} />
         ))}
       </div>
     </section>

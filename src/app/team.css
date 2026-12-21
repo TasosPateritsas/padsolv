@@ -37,7 +37,9 @@
   max-width: 100%;
   margin-top: 28px;
   color: var(--g-heading);
-  font-size: 2.1rem;
+
+  /* The lines never wrap: the longest Greek one is about 10.5em wide, so it has to shrink with the screen. */
+  font-size: min(2.1rem, calc((100vw - 40px) / 10.7));
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.06;
@@ -603,6 +605,14 @@
   font-size: 13px;
   font-weight: 500;
   translate: -50% 0;
+}
+
+/* Centred, the title runs under the window buttons once the window is narrower than about 335px. */
+@media (max-width: 639px) {
+  .team-terminal-title {
+    left: 16px;
+    translate: none;
+  }
 }
 
 .team-terminal-controls {

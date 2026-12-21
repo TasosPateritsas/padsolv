@@ -203,6 +203,9 @@
   right: 0;
   bottom: 0;
   width: 34%;
+
+  /* Same corners as .case-device, or the shadow draws a square box behind the phone. */
+  border-radius: 30px;
   box-shadow: 0 40px 70px -24px color-mix(in srgb, var(--g-dark) 55%, transparent);
 }
 
@@ -1429,6 +1432,19 @@
 }
 
 @media (max-width: 639px) {
+  .case-phone,
+  .case-device {
+    border-radius: 16px;
+  }
+
+  .case-device {
+    padding: 4px;
+  }
+
+  .case-device-screen {
+    border-radius: 12px;
+  }
+
   .case-slider-tools {
     display: flex;
   }

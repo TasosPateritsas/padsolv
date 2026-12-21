@@ -22,7 +22,7 @@ function easeOutQuart(progress: number) {
 export function ContactStats() {
   const { t } = useLocale();
   const copy = t.contactPage.band;
-  const [bandRef, bandRevealed] = useReveal<HTMLDivElement>(0.2);
+  const [bandRef, bandRevealed, bandAnimated] = useReveal<HTMLDivElement>(0.2);
   const reduced = useReducedMotion();
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
@@ -39,7 +39,15 @@ export function ContactStats() {
   useEffect(() => {
     const node = bandRef.current;
     if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)), { threshold: 0.15 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = Boolean(entry?.isIntersecting);
+        setInView(visible);
+        // Already on screen when the page started, so there is no entrance to wait for.
+        if (visible && node.classList.contains("is-revealed")) setStarted(true);
+      },
+      { threshold: 0.15 },
+    );
     observer.observe(node);
     return () => observer.disconnect();
   }, [bandRef]);
@@ -98,7 +106,7 @@ export function ContactStats() {
   );
 
   function onCardShown(event: TransitionEvent<HTMLDivElement>) {
-    if (started || event.target !== event.currentTarget || event.propertyName !== "opacity") return;
+    if (started || !bandAnimated || event.target !== event.currentTarget || event.propertyName !== "opacity") return;
     window.setTimeout(() => setStarted(true), COUNT_START_MS);
   }
 
@@ -127,7 +135,7 @@ export function ContactStats() {
           >
             <div className="stat-slide" data-phase={phase}>
               <p className="stat-value">
-                {reduced ? slide.value : count}
+                {reduced || (!started && !bandAnimated) ? slide.value : count}
                 <sup>{slide.suffix}</sup>
               </p>
               <p className="stat-label">{t.stats[slide.id].label}</p>

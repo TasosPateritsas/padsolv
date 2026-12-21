@@ -26,11 +26,14 @@ function easeOut(progress: number) {
 function StatItem({
   value,
   label,
+  waiting,
   active,
   delayMs,
 }: {
   value: number;
   label: string;
+  /** Below the screen, so the count will run: these numbers have no fade to hide a jump back to 0. */
+  waiting: boolean;
   active: boolean;
   delayMs: number;
 }) {
@@ -58,7 +61,7 @@ function StatItem({
   return (
     <div className="wf-stat" aria-label={`${value} ${label}`}>
       <p className="wf-stat-value" aria-hidden>
-        {reduced ? value : shown}
+        {reduced || (!active && !waiting) ? value : shown}
       </p>
       <p className="wf-stat-label" aria-hidden>
         {label}
@@ -131,7 +134,7 @@ export function WeddingflowSections({ project }: { project: Project }) {
   const content = project.weddingflow;
   const { locale } = useLocale();
   const hrefFor = useLocalizedPath();
-  const [statsRef, statsOn] = useReveal<HTMLElement>(0.2, caseRevealMargin);
+  const [statsRef, statsOn, statsAnimated] = useReveal<HTMLElement>(0.2, caseRevealMargin);
   const [problemRef, problemOn] = useReveal<HTMLElement>(0.15, caseRevealMargin);
   const [flowRef, flowOn] = useReveal<HTMLElement>(0.15, caseRevealMargin);
   const [sidesRef, sidesOn] = useReveal<HTMLElement>(0.12, caseRevealMargin);
@@ -156,7 +159,8 @@ export function WeddingflowSections({ project }: { project: Project }) {
               key={stat.label.en}
               value={stat.value}
               label={stat.label[locale]}
-              active={statsOn}
+              waiting={!statsOn}
+              active={statsAnimated}
               delayMs={index * 80}
             />
           ))}
