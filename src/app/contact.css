@@ -167,6 +167,11 @@
   text-decoration: none;
 }
 
+.ways-phone-list .ways-card-link:focus-visible {
+  outline: 2px solid var(--g-brand);
+  outline-offset: 2px;
+}
+
 .ways-form-card .ways-card-body {
   margin-bottom: 20px;
 }
@@ -1146,7 +1151,8 @@
     border-color: rgb(var(--accent-rgb) / 50%);
   }
 
-  .ways-card.is-link:hover .cta-arrow {
+  .ways-card.is-link:hover .cta-arrow,
+  .ways-phone-list .ways-card-link:hover .cta-arrow {
     transform: translateX(3px);
   }
 
@@ -1180,12 +1186,14 @@
 }
 
 @media (hover:hover) and (pointer:fine) {
-  .ways-card.is-link:hover .ways-card-link-text {
+  .ways-card.is-link:hover .ways-card-link-text,
+  .ways-phone-list .ways-card-link:hover .ways-card-link-text {
     text-decoration: underline;
   }
 }
 
-.ways-card.is-link:focus-visible .ways-card-link-text {
+.ways-card.is-link:focus-visible .ways-card-link-text,
+.ways-phone-list .ways-card-link:focus-visible .ways-card-link-text {
   text-decoration: underline;
 }
 
