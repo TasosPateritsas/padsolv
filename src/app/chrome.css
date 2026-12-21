@@ -10,7 +10,7 @@
 }
 
 .site-header[data-variant="light"][data-scrolled="true"] {
-  border-bottom-color: rgb(15 110 86 / 15%);
+  border-bottom-color: rgb(var(--accent-rgb) / 15%);
   background-color: rgb(255 255 255 / 80%);
   backdrop-filter: blur(12px);
 }
@@ -27,7 +27,7 @@
 }
 
 .site-header[data-variant="light"][data-open="true"] {
-  background-color: #fff;
+  background-color: var(--white);
 }
 
 .site-header[data-variant="dark"][data-open="true"] {
@@ -63,8 +63,8 @@
 
 :is(.site-header, .site-footer)[data-variant="dark"] .padsolv-logo {
   --ps-ink: #f4f8f5;
-  --ps-green: #9fe3cf;
-  --ps-mint: #9fe3cf;
+  --ps-green: var(--g-mint);
+  --ps-mint: var(--g-mint);
 }
 
 .padsolv-word {
@@ -172,7 +172,7 @@
   border-radius: 6px;
   background-color: var(--g-brand);
   padding-inline: 16px;
-  color: #fff;
+  color: var(--white);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -200,9 +200,9 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  border: 1px solid #d8e0dc;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background-color: #fff;
+  background-color: var(--white);
   color: var(--ink);
   cursor: pointer;
 }
@@ -210,7 +210,7 @@
 @media (max-width:1023px) {
   .site-header[data-variant="light"][data-path="/"] .site-header-burger,
   .site-header[data-variant="light"][data-path="/team"] .site-header-burger,
-  .site-header[data-variant="light"][data-path="/services"] .site-header-burger { border-color:#0b3b30; background:transparent; color:#0b3b30; }
+  .site-header[data-variant="light"][data-path="/services"] .site-header-burger { border-color:var(--g-dark); background:transparent; color:var(--g-dark); }
 }
 
 .site-header-burger > span {
@@ -244,7 +244,7 @@
   flex-direction: column;
   overflow-y: auto;
   border-top: 1px solid #e6ece9;
-  background-color: #fff;
+  background-color: var(--white);
   padding: 28px 20px 32px;
   opacity: 0;
   transform: translateY(-8px);
@@ -304,7 +304,7 @@
   justify-content: center;
   border-radius: 6px;
   background-color: var(--g-brand);
-  color: #fff;
+  color: var(--white);
   font-size: 15px;
   font-weight: 600;
 }
@@ -320,7 +320,7 @@
 }
 
 [data-variant="dark"] .site-nav-link[aria-current="page"] {
-  color: #fff;
+  color: var(--white);
 }
 
 [data-variant="dark"] .site-nav-underline {
@@ -332,7 +332,7 @@
 }
 
 [data-variant="dark"] .lang-switch-link[aria-current="page"] {
-  color: #fff;
+  color: var(--white);
 }
 
 [data-variant="dark"] .lang-switch-sep {
@@ -345,14 +345,14 @@
 
 [data-variant="dark"] .site-header-cta,
 .site-menu[data-variant="dark"] .site-menu-cta {
-  background-color: #fff;
+  background-color: var(--white);
   color: var(--g-dark);
 }
 
 [data-variant="dark"] .site-header-burger {
   border-color: rgb(255 255 255 / 70%);
   background-color: transparent;
-  color: #fff;
+  color: var(--white);
 }
 
 .site-menu[data-variant="dark"] {
@@ -365,7 +365,7 @@
 }
 
 .site-menu[data-variant="dark"] .site-menu-link {
-  color: #fff;
+  color: var(--white);
 }
 
 .site-menu[data-variant="dark"] .site-menu-link[aria-current="page"] {
@@ -389,7 +389,7 @@
 }
 
 .site-footer[data-variant="mint"] {
-  border-top-color: rgb(15 110 86 / 18%);
+  border-top-color: rgb(var(--accent-rgb) / 18%);
   background-color: #dcf0e7;
 }
 
@@ -402,7 +402,7 @@
 .site-footer[data-variant="dark"] {
   border-top-color: rgb(255 255 255 / 14%);
   background-color: var(--g-dark);
-  color: #fff;
+  color: var(--white);
 }
 
 .site-footer-inner {
@@ -507,7 +507,7 @@
 }
 
 .site-footer[data-variant="mint"] .site-footer-bottom {
-  border-top-color: rgb(15 110 86 / 18%);
+  border-top-color: rgb(var(--accent-rgb) / 18%);
 }
 
 .site-footer[data-variant="dark"] .site-footer-location {
@@ -677,7 +677,7 @@
 
   .site-header-cta:hover,
   .site-menu-cta:hover {
-    background-color: #0c5c48;
+    background-color: var(--accent-hover);
   }
 
   .site-header-cta:hover .cta-arrow,
@@ -687,12 +687,12 @@
 
   [data-variant="dark"] .site-nav-link:hover,
   [data-variant="dark"] .lang-switch-link:not([aria-current="page"]):hover {
-    color: #fff;
+    color: var(--white);
   }
 
   [data-variant="dark"] .site-header-cta:hover,
   .site-menu[data-variant="dark"] .site-menu-cta:hover {
-    background-color: #e1f5ee;
+    background-color: var(--mint-soft);
   }
 
   .site-footer-link:hover {
@@ -704,7 +704,7 @@
   }
 
   .site-footer[data-variant="dark"] .site-footer-link:hover {
-    color: #fff;
+    color: var(--white);
   }
 }
 

@@ -16,11 +16,19 @@
   --accent-muted: #d7ebe5;
   --accent-soft: #eef6f3;
   --bg: #f7faf8;
-  --bg-elevated: #fff;
+  --white: #fff;
+  --bg-elevated: var(--white);
   --ink: #14181a;
   --ink-muted: #5b6b66;
   --border: #d8e0dc;
   --border-strong: #b8c5bf;
+  --mint-soft: #e1f5ee;
+  --mint-mid: #8fd3b6;
+  --danger: #dc2626;
+
+  /* Channel triplets, for translucent versions: rgb(var(--accent-rgb) / 32%). Keep in sync with --accent and --g-dark. */
+  --accent-rgb: 15 110 86;
+  --forest-rgb: 11 59 48;
 
   /* Shared page widths. Header and footer use the same box as the content column. */
   --layout-max: 72rem;
@@ -55,6 +63,10 @@
   --color-ink-muted: var(--ink-muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-white: var(--white);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-mid: var(--mint-mid);
+  --color-danger: var(--danger);
   --color-g-dark: var(--g-dark);
   --color-g-brand: var(--g-brand);
   --color-g-mint: var(--g-mint);
@@ -68,14 +80,14 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid #0f6e56;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 .home-stats :focus-visible,
 .home-contact :focus-visible {
-  outline-color: #9fe3cf;
+  outline-color: var(--g-mint);
 }
 
 .skip-link {
@@ -85,7 +97,7 @@ html {
   z-index: 80;
   transform: translateY(-160%);
   border-radius: 4px;
-  background: #fff;
+  background: var(--white);
   padding: 8px 12px;
   color: var(--ink);
   font-size: 14px;
@@ -150,9 +162,9 @@ main {
 .bg-hero-mint {
   background:
     radial-gradient(ellipse 70% 55% at 88% 18%, rgb(120 196 170 / 38%), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 12% 88%, rgb(15 110 86 / 10%), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 12% 88%, rgb(var(--accent-rgb) / 10%), transparent 55%),
     radial-gradient(ellipse 40% 35% at 70% 75%, rgb(180 220 205 / 35%), transparent 50%),
-    linear-gradient(180deg, #f4faf7 0%, #f7faf8 45%, #f5f8f6 100%);
+    linear-gradient(180deg, #f4faf7 0%, var(--bg) 45%, #f5f8f6 100%);
 }
 
 .fade-in {
@@ -224,8 +236,8 @@ main {
 .offer-card-badge {
   width: 2.75rem;
   height: 2.75rem;
-  background-color: #e1f5ee;
-  color: #0f6e56;
+  background-color: var(--mint-soft);
+  color: var(--accent);
   transition: background-color 200ms ease-out;
 }
 
@@ -241,7 +253,7 @@ main {
 }
 
 .see-all-services {
-  color: #0f6e56;
+  color: var(--accent);
 }
 
 .see-all-services-arrow {
@@ -262,7 +274,7 @@ main {
 }
 
 .service-kicker {
-  color: #0f6e56;
+  color: var(--accent);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -272,12 +284,12 @@ main {
 #work {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid #d8e0dc;
-  border-bottom: 1px solid #d8e0dc;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background:
     radial-gradient(60% 50% at 8% 0, rgb(120 196 170 / 32%), transparent 60%),
     radial-gradient(60% 50% at 92% 100%, rgb(120 196 170 / 32%), transparent 60%),
-    linear-gradient(#f4faf7, #f7faf8);
+    linear-gradient(#f4faf7, var(--bg));
 }
 
 #work .work-grid-bg {
@@ -285,8 +297,8 @@ main {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgb(15 110 86 / 7%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 110 86 / 7%) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--accent-rgb) / 7%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--accent-rgb) / 7%) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: 0 100%, 0 100%;
   -webkit-mask-image:
@@ -306,8 +318,8 @@ main {
 .work-hero {
   position: relative;
   overflow: hidden;
-  background: #0b3b30;
-  color: #fff;
+  background: var(--g-dark);
+  color: var(--white);
 }
 
 .work-hero-grid {
@@ -323,7 +335,7 @@ main {
 }
 
 .work-showcase {
-  background: linear-gradient(#0b3b30 0 42%, #fff 42% 100%);
+  background: linear-gradient(var(--g-dark) 0 42%, var(--white) 42% 100%);
 }
 
 .link-underline {
@@ -349,7 +361,7 @@ a:focus-visible .link-underline {
 
 .work-next-card:hover,
 .work-next-card:focus-visible {
-  border-color: #0f6e56;
+  border-color: var(--accent);
 }
 
 .work-next-card:hover .work-next-frame,
@@ -397,7 +409,7 @@ a:focus-visible .link-underline {
 
 .work-selected-card:hover,
 .work-selected-card:focus-visible {
-  border-color: #0f6e56;
+  border-color: var(--accent);
 }
 
 .work-selected-card:hover .work-selected-frame,
@@ -429,7 +441,7 @@ a:focus-visible .link-underline {
     radial-gradient(ellipse 70% 55% at 88% 12%, rgb(120 196 170 / 38%), transparent 60%),
     radial-gradient(ellipse 55% 45% at 8% 92%, rgb(8 80 65 / 10%), transparent 55%),
     radial-gradient(ellipse 40% 35% at 62% 78%, rgb(180 220 205 / 35%), transparent 50%),
-    linear-gradient(180deg, #f4faf7 0%, #f7faf8 48%, #f5f8f6 100%);
+    linear-gradient(180deg, #f4faf7 0%, var(--bg) 48%, #f5f8f6 100%);
 }
 
 .contact-teaser-cta {
@@ -437,9 +449,9 @@ a:focus-visible .link-underline {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background-color: #0f6e56;
+  background-color: var(--accent);
   padding: 16px 34px;
-  color: #fff;
+  color: var(--white);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1;
@@ -448,15 +460,15 @@ a:focus-visible .link-underline {
 
 .contact-teaser-cta:hover,
 .contact-teaser-cta:focus-visible {
-  background-color: #0c5c48;
-  color: #fff;
+  background-color: var(--accent-hover);
+  color: var(--white);
 }
 
 .contact-direct-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #0f6e56;
+  color: var(--accent);
   font-size: 0.875rem;
   font-weight: 500;
   transition: color 150ms ease-out;
@@ -468,7 +480,7 @@ a:focus-visible .link-underline {
 
 .contact-direct-link:hover,
 .contact-direct-link:focus-visible {
-  color: #0c5c48;
+  color: var(--accent-hover);
 }
 
 .contact-direct-link:hover .contact-direct-link-text,
@@ -478,15 +490,15 @@ a:focus-visible .link-underline {
 }
 
 .btn-primary {
-  background-color: #0f6e56;
-  color: #fff;
+  background-color: var(--accent);
+  color: var(--white);
   transition: background-color 150ms ease-out;
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background-color: #0c5c48;
-  color: #fff;
+  background-color: var(--accent-hover);
+  color: var(--white);
 }
 
 .back-to-top {
@@ -501,8 +513,8 @@ a:focus-visible .link-underline {
   justify-content: center;
   border: none;
   border-radius: 50%;
-  background-color: #0f6e56;
-  color: #fff;
+  background-color: var(--accent);
+  color: var(--white);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -518,7 +530,7 @@ a:focus-visible .link-underline {
 
 .back-to-top:hover,
 .back-to-top:focus-visible {
-  background-color: #0c5c48;
+  background-color: var(--accent-hover);
 }
 
 .back-to-top-ring {
@@ -540,7 +552,7 @@ a:focus-visible .link-underline {
 }
 
 .back-to-top-progress {
-  stroke: #fff;
+  stroke: var(--white);
   stroke-linecap: round;
 }
 
@@ -559,7 +571,7 @@ a:focus-visible .link-underline {
 
 .btn-primary-glow:hover,
 .btn-primary-glow:focus-visible {
-  box-shadow: 0 0 0 5px rgb(15 110 86 / 35%);
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / 35%);
 }
 
 @keyframes hero-rise {
@@ -641,7 +653,7 @@ a:focus-visible .link-underline {
   align-items: start;
   border: 1px solid var(--border);
   border-radius: 0;
-  background: #fff;
+  background: var(--white);
   padding: 18px;
 }
 
@@ -747,8 +759,8 @@ a:focus-visible .link-underline {
 
 .team-social:hover,
 .team-social:focus-visible {
-  border-color: #0f6e56;
-  color: #0f6e56;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .cursor-follower {
@@ -766,7 +778,7 @@ a:focus-visible .link-underline {
     height: 8px;
     border: 0 solid transparent;
     border-radius: 999px;
-    background-color: #0f6e56;
+    background-color: var(--accent);
     pointer-events: none;
     opacity: 1;
     transition: opacity 150ms linear;
@@ -785,7 +797,7 @@ a:focus-visible .link-underline {
     width: 44px;
     height: 44px;
     border: 0;
-    background-color: rgb(15 110 86 / 15%);
+    background-color: rgb(var(--accent-rgb) / 15%);
   }
 
   .cursor-follower[data-hover="true"][data-dark="true"] {
