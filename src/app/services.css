@@ -352,7 +352,7 @@
 @media (max-width: 639px) {
   .service-detail {
     flex-direction: column;
-    padding: 18px;
+    padding: 22px;
   }
 
   .service-actions .services-primary {

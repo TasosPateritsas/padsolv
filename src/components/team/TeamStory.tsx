@@ -10,7 +10,7 @@ import { localizePath } from "@/lib/routes";
 import { SideTitle } from "@/components/team/SideTitle";
 
 const EASE = "cubic-bezier(.33,1,.68,1)";
-const DESKTOP_X = [260, 480, 700, 920] as const;
+const DESKTOP_X = [190, 390, 590, 790] as const;
 const MOBILE_Y = [78, 230, 382, 520] as const;
 
 function CommitCopy({
@@ -32,24 +32,24 @@ function CommitCopy({
 
 function DesktopGraph({ locale }: { locale: Locale }) {
   return (
-    <svg className="team-story-desktop" viewBox="0 0 1120 320" role="img" aria-label="PADsolv timeline">
+    <svg className="team-story-desktop" viewBox="0 0 1000 290" role="img" aria-label="PADsolv timeline">
       <text className="team-story-branch is-despoina" x="20" y="32">
         despoina
       </text>
       <text className="team-story-branch is-pantelis" x="20" y="102">
         pantelis
       </text>
-      <text className="team-story-branch is-anastasis" x="20" y="198">
+      <text className="team-story-branch is-anastasis" x="20" y="204">
         anastasis
       </text>
-      <text className="team-story-branch is-main" x="700" y="96" textAnchor="middle">
+      <text className="team-story-branch is-main" x="590" y="96" textAnchor="middle">
         main
       </text>
-      <path className="is-despoina" data-draw="branch" d="M20 40 H150 C210 40 210 110 260 110" />
-      <path className="is-pantelis" data-draw="branch" d="M20 110 H260" />
-      <path className="is-anastasis" data-draw="branch" d="M20 180 H150 C210 180 210 110 260 110" />
-      <path className="is-main" data-draw="main" d="M260 110 H700" />
-      <path className="is-future" data-draw="future" d="M700 110 H1080" />
+      <path className="is-despoina" data-draw="branch" d="M20 40 H90 C140 40 140 110 190 110" />
+      <path className="is-pantelis" data-draw="branch" d="M20 110 H190" />
+      <path className="is-anastasis" data-draw="branch" d="M20 180 H90 C140 180 140 110 190 110" />
+      <path className="is-main" data-draw="main" d="M190 110 H590" />
+      <path className="is-future" data-draw="future" d="M590 110 H970" />
       {storyCommits.map((commit, index) => {
         const x = DESKTOP_X[index] ?? 0;
         const future = index === storyCommits.length - 1;
@@ -64,7 +64,7 @@ function DesktopGraph({ locale }: { locale: Locale }) {
               strokeWidth="2.5"
               strokeDasharray={future ? "3 3" : undefined}
             />
-            <foreignObject x={x + 16} y="124" width="180" height="160">
+            <foreignObject x={x + 16} y="124" width="176" height="150">
               <CommitCopy commit={commit} locale={locale} />
             </foreignObject>
           </g>
