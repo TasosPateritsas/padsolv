@@ -10,8 +10,8 @@ export const salty: Project = {
   type: L("Booking site", "Booking site"),
   industry: L("Tourism", "Τουρισμός"),
   description: L(
-    "Premium charter site for private RIB trips, day cruises and transfers in Mykonos, with fleet pages and enquiry-led booking.",
-    "Premium site για ιδιωτικές εκδρομές με RIB, day cruises και transfers στη Μύκονο, με σελίδες στόλου και booking μέσω αιτήματος.",
+    "Premium charter site for private RIB trips, day cruises and transfers in Mykonos, with route pages, interactive maps and enquiry-led booking.",
+    "Premium site για ιδιωτικές εκδρομές με RIB, day cruises και transfers στη Μύκονο, με σελίδες διαδρομών, διαδραστικούς χάρτες και booking μέσω αιτήματος.",
   ),
   stage: "#23413D",
   domain: "saltyboattrips.com",
