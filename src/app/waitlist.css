@@ -1,10 +1,10 @@
 .wl-card {
   width: 100%;
-  background: var(--white);
-  border: 1px solid #dcebe3;
+  background: var(--g-white);
+  border: 1px solid var(--g-tint-footer);
   border-radius: 16px;
   padding: 22px 22px 18px;
-  box-shadow: 0 22px 44px -30px rgb(var(--forest-rgb) / 45%);
+  box-shadow: 0 22px 44px -30px color-mix(in srgb, var(--g-dark) 45%, transparent);
 }
 
 .wl-card.is-home {
@@ -30,13 +30,13 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: #e6f2ec;
-  color: var(--accent);
+  background: var(--g-tint);
+  color: var(--g-brand);
 }
 
 .wl-title {
   margin: 0;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 15.5px;
   font-weight: 600;
   line-height: 1.3;
@@ -48,7 +48,7 @@
 
 .wl-role-label {
   margin: 0 0 10px;
-  color: #5b6662;
+  color: var(--g-body);
   font-size: 13px;
   font-weight: 500;
 }
@@ -63,7 +63,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #5b6662;
+  color: var(--g-body);
   font-size: 14px;
   cursor: pointer;
 }
@@ -78,18 +78,18 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  border: 1.5px solid #9dbfb1;
+  border: 1.5px solid var(--g-mint);
   border-radius: 999px;
-  background: var(--white);
+  background: var(--g-white);
   box-sizing: border-box;
 }
 
 .wl-role-option.is-checked {
-  color: var(--ink);
+  color: var(--g-heading);
 }
 
 .wl-role-option.is-checked .wl-radio {
-  border: 5px solid var(--accent);
+  border: 5px solid var(--g-brand);
 }
 
 .wl-field {
@@ -97,9 +97,9 @@
   align-items: center;
   gap: 8px;
   padding: 5px;
-  border: 1px solid #cfe6db;
+  border: 1px solid var(--g-border);
   border-radius: 12px;
-  background: var(--bg);
+  background: var(--g-light);
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
@@ -107,9 +107,9 @@
 }
 
 .wl-field:focus-within {
-  border-color: var(--accent);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 14%);
+  border-color: var(--g-brand);
+  background: var(--g-white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-brand) 14%, transparent);
 }
 
 .wl-field.is-invalid {
@@ -123,7 +123,7 @@
   border: 0;
   background: transparent;
   padding: 0 12px;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 15px;
   outline: none;
 }
@@ -137,9 +137,9 @@
   gap: 8px;
   border: 0;
   border-radius: 9px;
-  background: var(--accent);
+  background: var(--g-brand);
   padding: 0 16px;
-  color: var(--white);
+  color: var(--g-white);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -153,14 +153,14 @@
 
 .wl-submit:hover:not(:disabled),
 .wl-submit:focus-visible:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--g-brand-hover);
 }
 
 .wl-spinner {
   width: 16px;
   height: 16px;
   border: 2px solid rgb(255 255 255 / 35%);
-  border-top-color: var(--white);
+  border-top-color: var(--g-white);
   border-radius: 999px;
   animation: wl-spin 0.7s linear infinite;
 }
@@ -176,7 +176,7 @@
   align-items: flex-start;
   gap: 8px;
   margin: 14px 0 0;
-  color: #6b736f;
+  color: var(--g-meta);
   font-size: 12.5px;
   line-height: 1.45;
 }
@@ -220,21 +220,21 @@
   justify-content: center;
   border-radius: 999px;
   background: var(--g-dark);
-  color: var(--white);
+  color: var(--g-white);
   font-size: 18px;
   font-weight: 600;
 }
 
 .wl-success-title {
   margin: 14px 0 0;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 16px;
   font-weight: 600;
 }
 
 .wl-success-text {
   margin: 8px 0 0;
-  color: #5b6662;
+  color: var(--g-body);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -294,17 +294,17 @@
   .wl-field input[type="email"] {
     flex:none;
     height:48px;
-    border:1px solid #cfe6db;
+    border:1px solid var(--g-border);
     border-radius:10px;
-    background:var(--white);
+    background:var(--g-white);
     padding:0 16px;
     font-size:16px;
   }
 
   .wl-field input[type="email"]:focus {
-    border-color: var(--accent);
-    background: var(--white);
-    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 14%);
+    border-color: var(--g-brand);
+    background: var(--g-white);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-brand) 14%, transparent);
   }
 
   .wl-submit {

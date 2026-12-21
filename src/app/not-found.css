@@ -1,5 +1,5 @@
 .nf-page {
-  background: #0b3b2e;
+  background: var(--g-dark);
 }
 
 .nf-hero {
@@ -11,8 +11,8 @@
   min-height: calc(100svh - var(--header-h));
   margin-top: var(--header-h);
   padding: 48px 20px 64px;
-  background: #0b3b2e;
-  color: var(--white);
+  background: var(--g-dark);
+  color: var(--g-white);
   text-align: center;
   overflow: hidden;
 }
@@ -55,7 +55,7 @@
 
 .nf-title {
   margin: 28px 0 0;
-  color: var(--white);
+  color: var(--g-white);
   font-size: clamp(1.7rem, 4.2vw + 0.55rem, 2.6rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -87,7 +87,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 6px;
-  background-color: var(--white);
+  background-color: var(--g-white);
   padding-inline: 16px;
   color: var(--g-dark);
   font-size: 14px;
@@ -101,7 +101,7 @@
 .nf-work {
   display: inline-flex;
   align-items: center;
-  color: var(--white);
+  color: var(--g-white);
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
@@ -129,7 +129,7 @@
 @media (hover: hover) and (pointer: fine) {
   .nf-home:hover,
   .nf-home:focus-visible {
-    background-color: #f3f7f5;
+    background-color: var(--g-light);
   }
 
   .nf-work:hover,

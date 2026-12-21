@@ -11,24 +11,9 @@
 @import "./waitlist.css";
 
 :root {
-  --accent: #0f6e56;
-  --accent-hover: #0c5c48;
-  --accent-muted: #d7ebe5;
-  --accent-soft: #eef6f3;
-  --bg: #f7faf8;
-  --white: #fff;
-  --bg-elevated: var(--white);
-  --ink: #14181a;
-  --ink-muted: #5b6b66;
-  --border: #d8e0dc;
-  --border-strong: #b8c5bf;
-  --mint-soft: #e1f5ee;
-  --mint-mid: #8fd3b6;
+  /* Error colour: not a brand token. */
+  /* stylelint-disable-next-line color-no-hex */
   --danger: #dc2626;
-
-  /* Channel triplets, for translucent versions: rgb(var(--accent-rgb) / 32%). Keep in sync with --accent and --g-dark. */
-  --accent-rgb: 15 110 86;
-  --forest-rgb: 11 59 48;
 
   /* Shared page widths. Header and footer use the same box as the content column. */
   --layout-max: 72rem;
@@ -53,24 +38,19 @@
 }
 
 @theme inline {
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-muted: var(--accent-muted);
-  --color-accent-soft: var(--accent-soft);
-  --color-bg: var(--bg);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-white: var(--white);
-  --color-mint-soft: var(--mint-soft);
-  --color-mint-mid: var(--mint-mid);
-  --color-danger: var(--danger);
-  --color-g-dark: var(--g-dark);
-  --color-g-brand: var(--g-brand);
-  --color-g-mint: var(--g-mint);
-  --color-g-light: var(--g-light);
+  --color-dark: var(--g-dark);
+  --color-brand: var(--g-brand);
+  --color-brand-hover: var(--g-brand-hover);
+  --color-mint: var(--g-mint);
+  --color-light: var(--g-light);
+  --color-tint: var(--g-tint);
+  --color-tint-footer: var(--g-tint-footer);
+  --color-tint-soft: var(--g-tint-soft);
+  --color-white: var(--g-white);
+  --color-heading: var(--g-heading);
+  --color-body: var(--g-body);
+  --color-meta: var(--g-meta);
+  --color-border: var(--g-border);
   --font-sans: var(--font-inter);
   --font-mono: ui-monospace, sfmono-regular, menlo, monospace;
 }
@@ -80,7 +60,7 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--g-brand);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -97,9 +77,9 @@ html {
   z-index: 80;
   transform: translateY(-160%);
   border-radius: 4px;
-  background: var(--white);
+  background: var(--g-white);
   padding: 8px 12px;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 14px;
   font-weight: 600;
 }
@@ -109,8 +89,8 @@ html {
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--g-light);
+  color: var(--g-heading);
   font-family: var(--font-inter), "Segoe UI", sans-serif;
 }
 
@@ -119,8 +99,8 @@ main {
 }
 
 ::selection {
-  background: var(--accent-muted);
-  color: var(--ink);
+  background: var(--g-tint);
+  color: var(--g-heading);
 }
 
 .section-pad {
@@ -162,9 +142,9 @@ main {
 .bg-hero-mint {
   background:
     radial-gradient(ellipse 70% 55% at 88% 18%, rgb(120 196 170 / 38%), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 12% 88%, rgb(var(--accent-rgb) / 10%), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 12% 88%, color-mix(in srgb, var(--g-brand) 10%, transparent), transparent 55%),
     radial-gradient(ellipse 40% 35% at 70% 75%, rgb(180 220 205 / 35%), transparent 50%),
-    linear-gradient(180deg, #f4faf7 0%, var(--bg) 45%, #f5f8f6 100%);
+    linear-gradient(180deg, var(--g-light) 0%, var(--g-light) 45%, var(--g-light) 100%);
 }
 
 .fade-in {
@@ -236,8 +216,8 @@ main {
 .offer-card-badge {
   width: 2.75rem;
   height: 2.75rem;
-  background-color: var(--mint-soft);
-  color: var(--accent);
+  background-color: var(--g-tint);
+  color: var(--g-brand);
   transition: background-color 200ms ease-out;
 }
 
@@ -249,11 +229,11 @@ main {
 
 .offer-card:hover .offer-card-badge,
 .offer-card:focus-visible .offer-card-badge {
-  background-color: #c9e8de;
+  background-color: var(--g-border);
 }
 
 .see-all-services {
-  color: var(--accent);
+  color: var(--g-brand);
 }
 
 .see-all-services-arrow {
@@ -274,7 +254,7 @@ main {
 }
 
 .service-kicker {
-  color: var(--accent);
+  color: var(--g-brand);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -284,12 +264,12 @@ main {
 #work {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--g-border);
+  border-bottom: 1px solid var(--g-border);
   background:
     radial-gradient(60% 50% at 8% 0, rgb(120 196 170 / 32%), transparent 60%),
     radial-gradient(60% 50% at 92% 100%, rgb(120 196 170 / 32%), transparent 60%),
-    linear-gradient(#f4faf7, var(--bg));
+    linear-gradient(var(--g-light), var(--g-light));
 }
 
 #work .work-grid-bg {
@@ -297,16 +277,16 @@ main {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgb(var(--accent-rgb) / 7%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--accent-rgb) / 7%) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--g-brand) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--g-brand) 7%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: 0 100%, 0 100%;
   -webkit-mask-image:
-    radial-gradient(70% 50% at 0 0, #000, transparent 75%),
-    radial-gradient(70% 50% at 100% 100%, #000, transparent 75%);
+    radial-gradient(70% 50% at 0 0, black, transparent 75%),
+    radial-gradient(70% 50% at 100% 100%, black, transparent 75%);
   mask-image:
-    radial-gradient(70% 50% at 0 0, #000, transparent 75%),
-    radial-gradient(70% 50% at 100% 100%, #000, transparent 75%);
+    radial-gradient(70% 50% at 0 0, black, transparent 75%),
+    radial-gradient(70% 50% at 100% 100%, black, transparent 75%);
   -webkit-mask-composite: source-over;
   mask-composite: add;
 }
@@ -319,7 +299,7 @@ main {
   position: relative;
   overflow: hidden;
   background: var(--g-dark);
-  color: var(--white);
+  color: var(--g-white);
 }
 
 .work-hero-grid {
@@ -330,12 +310,12 @@ main {
     linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
   background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, #000 0%, transparent 80%);
-  mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, #000 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, black 0%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, black 0%, transparent 80%);
 }
 
 .work-showcase {
-  background: linear-gradient(var(--g-dark) 0 42%, var(--white) 42% 100%);
+  background: linear-gradient(var(--g-dark) 0 42%, var(--g-white) 42% 100%);
 }
 
 .link-underline {
@@ -361,7 +341,7 @@ a:focus-visible .link-underline {
 
 .work-next-card:hover,
 .work-next-card:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--g-brand);
 }
 
 .work-next-card:hover .work-next-frame,
@@ -409,7 +389,7 @@ a:focus-visible .link-underline {
 
 .work-selected-card:hover,
 .work-selected-card:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--g-brand);
 }
 
 .work-selected-card:hover .work-selected-frame,
@@ -441,7 +421,7 @@ a:focus-visible .link-underline {
     radial-gradient(ellipse 70% 55% at 88% 12%, rgb(120 196 170 / 38%), transparent 60%),
     radial-gradient(ellipse 55% 45% at 8% 92%, rgb(8 80 65 / 10%), transparent 55%),
     radial-gradient(ellipse 40% 35% at 62% 78%, rgb(180 220 205 / 35%), transparent 50%),
-    linear-gradient(180deg, #f4faf7 0%, var(--bg) 48%, #f5f8f6 100%);
+    linear-gradient(180deg, var(--g-light) 0%, var(--g-light) 48%, var(--g-light) 100%);
 }
 
 .contact-teaser-cta {
@@ -449,9 +429,9 @@ a:focus-visible .link-underline {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background-color: var(--accent);
+  background-color: var(--g-brand);
   padding: 16px 34px;
-  color: var(--white);
+  color: var(--g-white);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1;
@@ -460,15 +440,15 @@ a:focus-visible .link-underline {
 
 .contact-teaser-cta:hover,
 .contact-teaser-cta:focus-visible {
-  background-color: var(--accent-hover);
-  color: var(--white);
+  background-color: var(--g-brand-hover);
+  color: var(--g-white);
 }
 
 .contact-direct-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--accent);
+  color: var(--g-brand);
   font-size: 0.875rem;
   font-weight: 500;
   transition: color 150ms ease-out;
@@ -480,7 +460,7 @@ a:focus-visible .link-underline {
 
 .contact-direct-link:hover,
 .contact-direct-link:focus-visible {
-  color: var(--accent-hover);
+  color: var(--g-brand-hover);
 }
 
 .contact-direct-link:hover .contact-direct-link-text,
@@ -490,15 +470,15 @@ a:focus-visible .link-underline {
 }
 
 .btn-primary {
-  background-color: var(--accent);
-  color: var(--white);
+  background-color: var(--g-brand);
+  color: var(--g-white);
   transition: background-color 150ms ease-out;
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background-color: var(--accent-hover);
-  color: var(--white);
+  background-color: var(--g-brand-hover);
+  color: var(--g-white);
 }
 
 .back-to-top {
@@ -513,8 +493,8 @@ a:focus-visible .link-underline {
   justify-content: center;
   border: none;
   border-radius: 50%;
-  background-color: var(--accent);
-  color: var(--white);
+  background-color: var(--g-brand);
+  color: var(--g-white);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -530,7 +510,7 @@ a:focus-visible .link-underline {
 
 .back-to-top:hover,
 .back-to-top:focus-visible {
-  background-color: var(--accent-hover);
+  background-color: var(--g-brand-hover);
 }
 
 .back-to-top-ring {
@@ -552,7 +532,7 @@ a:focus-visible .link-underline {
 }
 
 .back-to-top-progress {
-  stroke: var(--white);
+  stroke: var(--g-white);
   stroke-linecap: round;
 }
 
@@ -571,7 +551,7 @@ a:focus-visible .link-underline {
 
 .btn-primary-glow:hover,
 .btn-primary-glow:focus-visible {
-  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / 35%);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--g-brand) 35%, transparent);
 }
 
 @keyframes hero-rise {
@@ -651,9 +631,9 @@ a:focus-visible .link-underline {
   grid-row: span 5;
   grid-template-rows: subgrid;
   align-items: start;
-  border: 1px solid var(--border);
+  border: 1px solid var(--g-border);
   border-radius: 0;
-  background: var(--white);
+  background: var(--g-white);
   padding: 18px;
 }
 
@@ -667,7 +647,7 @@ a:focus-visible .link-underline {
   gap: 8px;
   overflow: hidden;
   border-radius: 0;
-  background: #eef5f2;
+  background: var(--g-tint-soft);
 }
 
 .team-home-photo img {
@@ -676,21 +656,21 @@ a:focus-visible .link-underline {
 }
 
 .team-home-initials {
-  color: #9cc7b7;
+  color: var(--g-mint);
   font-size: 44px;
   font-weight: 600;
   line-height: 1;
 }
 
 .team-home-photo-caption {
-  color: #4f6f63;
+  color: var(--g-body);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
 
 .team-home-name {
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 22px;
   font-weight: 600;
   line-height: 1.3;
@@ -705,12 +685,12 @@ a:focus-visible .link-underline {
 
 .team-home-discipline {
   margin-top: 2px;
-  color: #6b7280;
+  color: var(--g-meta);
   font-size: 12px;
 }
 
 .team-home-bio {
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -728,11 +708,11 @@ a:focus-visible .link-underline {
 }
 
 .team-chip {
-  border: 1px solid #dce8e2;
+  border: 1px solid var(--g-tint-footer);
   border-radius: 6px;
-  background: #f3f8f5;
+  background: var(--g-light);
   padding: 4px 9px;
-  color: #374151;
+  color: var(--g-heading);
   font-size: 12px;
   line-height: 1.3;
 }
@@ -749,9 +729,9 @@ a:focus-visible .link-underline {
   height: 36px;
   align-items: center;
   justify-content: center;
-  border: 1px solid #dce8e2;
+  border: 1px solid var(--g-tint-footer);
   border-radius: 8px;
-  color: #4b5563;
+  color: var(--g-body);
   transition:
     border-color 150ms ease-out,
     color 150ms ease-out;
@@ -759,8 +739,8 @@ a:focus-visible .link-underline {
 
 .team-social:hover,
 .team-social:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--g-brand);
+  color: var(--g-brand);
 }
 
 .cursor-follower {
@@ -778,7 +758,7 @@ a:focus-visible .link-underline {
     height: 8px;
     border: 0 solid transparent;
     border-radius: 999px;
-    background-color: var(--accent);
+    background-color: var(--g-brand);
     pointer-events: none;
     opacity: 1;
     transition: opacity 150ms linear;
@@ -789,7 +769,7 @@ a:focus-visible .link-underline {
   }
 
   .cursor-follower[data-dark="true"] {
-    background-color: #3dbb8a;
+    background-color: var(--g-brand);
   }
 
   .cursor-follower[data-hover="true"] {
@@ -797,7 +777,7 @@ a:focus-visible .link-underline {
     width: 44px;
     height: 44px;
     border: 0;
-    background-color: rgb(var(--accent-rgb) / 15%);
+    background-color: color-mix(in srgb, var(--g-brand) 15%, transparent);
   }
 
   .cursor-follower[data-hover="true"][data-dark="true"] {

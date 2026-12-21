@@ -12,5 +12,14 @@ export default {
     "property-no-vendor-prefix": null,
     // Reordering rules to satisfy this can change the cascade, so it only warns.
     "no-descending-specificity": [true, { severity: "warning" }],
+    // Colours come from the --g-* tokens (src/config/site.ts -> colors, see DESIGN.md), never from hex values.
+    "color-no-hex": true,
   },
+  overrides: [
+    {
+      // waitlist.css keeps the error colours. (The terminal mockup in team.css is fenced off with stylelint-disable comments.)
+      files: ["src/app/waitlist.css"],
+      rules: { "color-no-hex": null },
+    },
+  ],
 };

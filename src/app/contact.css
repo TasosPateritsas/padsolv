@@ -9,7 +9,7 @@
 
 .contact-h2 {
   margin-top: 12px;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: clamp(2rem, 3.4vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -18,7 +18,7 @@
 
 .contact-hero {
   background-color: var(--g-dark);
-  color: var(--white);
+  color: var(--g-white);
   padding-block: calc(64px + 56px) 56px;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .contact-breadcrumb a:focus-visible {
-  color: var(--white);
+  color: var(--g-white);
 }
 
 .contact-breadcrumb-sep {
@@ -57,7 +57,7 @@
 
 .contact-hero-title {
   max-width: 620px;
-  color: var(--white);
+  color: var(--g-white);
   font-size: clamp(2.4rem, 4vw, 3.5rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -78,7 +78,7 @@
 .ways-rule {
   height: 1px;
   margin-block: 28px 40px;
-  background-color: rgb(var(--accent-rgb) / 18%);
+  background-color: color-mix(in srgb, var(--g-brand) 18%, transparent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 2.4s linear 0.2s;
@@ -108,10 +108,10 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  border: 1px solid rgb(var(--accent-rgb) / 14%);
-  background-color: var(--white);
+  border: 1px solid color-mix(in srgb, var(--g-brand) 14%, transparent);
+  background-color: var(--g-white);
   padding: 28px;
-  color: var(--ink);
+  color: var(--g-heading);
 }
 
 .ways-card.is-link {
@@ -141,7 +141,7 @@
 
 .ways-card-body {
   margin-top: 6px;
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -193,14 +193,14 @@
 
 .contact-form-privacy {
   margin: 12px 0 0;
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 13px;
   line-height: 1.5;
   text-align: center;
 }
 
 .contact-form-privacy a {
-  color: var(--accent);
+  color: var(--g-brand);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -225,10 +225,10 @@
 .float-field input,
 .float-field textarea {
   width: 100%;
-  border: 1px solid #d1dbd7;
+  border: 1px solid var(--g-border);
   border-radius: 6px;
-  background-color: var(--white);
-  color: var(--ink);
+  background-color: var(--g-white);
+  color: var(--g-heading);
   font-size: 15px;
   outline: none;
   transition: border-color 150ms ease-out;
@@ -250,7 +250,7 @@
   position: absolute;
   top: 17px;
   left: 12px;
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 14px;
   line-height: 1;
   pointer-events: none;
@@ -294,11 +294,11 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
-  border: 1px solid #d1dbd7;
+  border: 1px solid var(--g-border);
   border-radius: 6px;
-  background-color: var(--white);
+  background-color: var(--g-white);
   padding: 20px 12px 6px;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 15px;
   line-height: 1.2;
   text-align: left;
@@ -307,7 +307,7 @@
 }
 
 .category-trigger.is-placeholder {
-  color: #9aa8a3;
+  color: var(--g-meta);
 }
 
 .category-field:focus-within .category-trigger {
@@ -323,7 +323,7 @@
   height: 16px;
   flex-shrink: 0;
   margin-bottom: 1px;
-  color: var(--ink-muted);
+  color: var(--g-body);
   transition: transform 150ms ease-out;
 }
 
@@ -339,9 +339,9 @@
   left: 0;
   margin: 0;
   list-style: none;
-  border: 1px solid #d1dbd7;
+  border: 1px solid var(--g-border);
   border-radius: 6px;
-  background-color: var(--white);
+  background-color: var(--g-white);
   padding: 4px;
   box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
 }
@@ -349,13 +349,13 @@
 .category-option {
   border-radius: 4px;
   padding: 10px 12px;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 15px;
   cursor: pointer;
 }
 
 .category-option.is-active {
-  background-color: var(--mint-soft);
+  background-color: var(--g-tint);
 }
 
 .category-option.is-selected {
@@ -387,7 +387,7 @@
   border-radius: 6px;
   background-color: var(--g-brand);
   padding-inline: 20px;
-  color: var(--white);
+  color: var(--g-white);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -397,7 +397,7 @@
 }
 
 .contact-submit:focus-visible:not(:disabled) {
-  background-color: var(--accent-hover);
+  background-color: var(--g-brand-hover);
 }
 
 .contact-submit:disabled,
@@ -410,7 +410,7 @@
   width: 14px;
   height: 14px;
   border: 1.5px solid rgb(255 255 255 / 35%);
-  border-top-color: var(--white);
+  border-top-color: var(--g-white);
   border-radius: 50%;
   animation: contact-spin 0.7s linear infinite;
 }
@@ -442,7 +442,7 @@
   height: 48px;
   align-items: center;
   justify-content: center;
-  background-color: var(--mint-soft);
+  background-color: var(--g-tint);
   color: var(--g-brand);
 }
 
@@ -453,7 +453,7 @@
 
 .contact-success-title {
   margin-top: 16px;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 22px;
   font-weight: 600;
 }
@@ -461,7 +461,7 @@
 .contact-success-body {
   max-width: 32ch;
   margin-top: 8px;
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -483,7 +483,7 @@
   overflow: hidden;
   background-color: var(--g-dark);
   padding-block: 64px 72px;
-  color: var(--white);
+  color: var(--g-white);
   text-align: center;
 }
 
@@ -617,12 +617,12 @@
   justify-content: center;
   gap: 0 6px;
   margin-top: 12px;
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 13px;
 }
 
 .reviews-rating-value {
-  color: var(--ink);
+  color: var(--g-heading);
   font-weight: 500;
 }
 
@@ -644,8 +644,8 @@
   display: flex;
   height: 100%;
   flex-direction: column;
-  border: 1px solid rgb(var(--accent-rgb) / 14%);
-  background-color: var(--white);
+  border: 1px solid color-mix(in srgb, var(--g-brand) 14%, transparent);
+  background-color: var(--g-white);
   padding: 20px 22px;
 }
 
@@ -657,28 +657,28 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background-color: var(--mint-soft);
+  background-color: var(--g-tint);
   color: var(--g-brand);
   font-size: 15px;
   font-weight: 600;
 }
 
 .review-name {
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .review-date {
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 13px;
   line-height: 1.4;
 }
 
 .review-text {
   margin-block: 12px 16px;
-  color: var(--ink);
+  color: var(--g-heading);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -688,9 +688,9 @@
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  border-top: 1px solid rgb(var(--accent-rgb) / 14%);
+  border-top: 1px solid color-mix(in srgb, var(--g-brand) 14%, transparent);
   padding-top: 12px;
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 13px;
 }
 
@@ -731,12 +731,12 @@
 .review-page-button[aria-current="page"] {
   border-color: var(--g-brand);
   background-color: var(--g-brand);
-  color: var(--white);
+  color: var(--g-white);
 }
 
 .review-page-arrow {
-  border: 1px solid rgb(var(--accent-rgb) / 14%);
-  background-color: var(--white);
+  border: 1px solid color-mix(in srgb, var(--g-brand) 14%, transparent);
+  background-color: var(--g-white);
   color: var(--g-brand);
 }
 
@@ -766,7 +766,7 @@
   margin-top: 16px;
   border: 1px solid var(--g-brand);
   border-radius: 6px;
-  background-color: var(--white);
+  background-color: var(--g-white);
   padding: 11px 22px;
   color: var(--g-brand);
   font-size: 15px;
@@ -790,7 +790,7 @@
 
 .contact-band {
   overflow-x: clip;
-  background-color: var(--white);
+  background-color: var(--g-white);
   padding-block: 24px 64px;
 }
 
@@ -810,7 +810,7 @@
   position: relative;
   overflow: hidden;
   height: 240px;
-  background-color: #eef4f1;
+  background-color: var(--g-tint-soft);
 }
 
 .band-photo img {
@@ -842,7 +842,7 @@
     linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
   background-size: 18px 18px;
   padding: 48px 24px 64px;
-  color: var(--white);
+  color: var(--g-white);
   text-align: center;
 }
 
@@ -912,7 +912,7 @@
   left: 0;
   width: 20px;
   height: 20px;
-  border: 1.5px solid var(--white);
+  border: 1.5px solid var(--g-white);
   border-radius: 999px;
   transition: transform 300ms ease;
 }
@@ -942,7 +942,7 @@
 }
 
 .stat-dot.is-active {
-  background-color: var(--white);
+  background-color: var(--g-white);
   box-shadow: 0 0 6px rgb(255 255 255 / 90%);
 }
 
@@ -1144,11 +1144,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .contact-breadcrumb a:hover {
-    color: var(--white);
+    color: var(--g-white);
   }
 
   .ways-card.is-link:hover {
-    border-color: rgb(var(--accent-rgb) / 50%);
+    border-color: color-mix(in srgb, var(--g-brand) 50%, transparent);
   }
 
   .ways-card.is-link:hover .cta-arrow,
@@ -1157,25 +1157,25 @@
   }
 
   .contact-submit:hover:not(:disabled) {
-    background-color: var(--accent-hover);
+    background-color: var(--g-brand-hover);
   }
 
   .contact-success-again:hover {
-    color: var(--accent-hover);
+    color: var(--g-brand-hover);
   }
 
   .review-page-button:hover:not([aria-current="page"]) {
-    border-color: rgb(var(--accent-rgb) / 14%);
-    background-color: var(--white);
+    border-color: color-mix(in srgb, var(--g-brand) 14%, transparent);
+    background-color: var(--g-white);
   }
 
   .review-leave-cta:hover {
     background-color: var(--g-brand);
-    color: var(--white);
+    color: var(--g-white);
   }
 
   .review-see-all:hover {
-    color: var(--accent-hover);
+    color: var(--g-brand-hover);
   }
 }
 
@@ -1198,14 +1198,14 @@
 }
 
 .stat-dot-button:focus-visible {
-  outline: 2px solid var(--white);
+  outline: 2px solid var(--g-white);
   outline-offset: 3px;
   border-radius: 50%;
 }
 
 .review-leave-cta:focus-visible {
   background-color: var(--g-brand);
-  color: var(--white);
+  color: var(--g-white);
 }
 
 @keyframes contact-spin {
@@ -1253,15 +1253,15 @@
   width: min(440px, calc(100vw - 32px));
   margin: auto;
   padding: 28px;
-  border: 1px solid rgb(var(--accent-rgb) / 18%);
+  border: 1px solid color-mix(in srgb, var(--g-brand) 18%, transparent);
   border-radius: 8px;
-  background: var(--white);
-  color: var(--ink);
-  box-shadow: 0 24px 60px rgb(var(--forest-rgb) / 22%);
+  background: var(--g-white);
+  color: var(--g-heading);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--g-dark) 22%, transparent);
 }
 
 .consent-dialog::backdrop {
-  background: rgb(var(--forest-rgb) / 45%);
+  background: color-mix(in srgb, var(--g-dark) 45%, transparent);
 }
 
 .consent-title {
@@ -1272,7 +1272,7 @@
 
 .consent-body {
   margin-top: 10px;
-  color: var(--ink-muted);
+  color: var(--g-body);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -1304,11 +1304,11 @@
 .consent-accept {
   border: 1px solid var(--g-brand);
   background: var(--g-brand);
-  color: var(--white);
+  color: var(--g-white);
 }
 
 .consent-cancel {
-  border: 1px solid rgb(var(--accent-rgb) / 28%);
+  border: 1px solid color-mix(in srgb, var(--g-brand) 28%, transparent);
   background: transparent;
   color: var(--g-brand);
 }
