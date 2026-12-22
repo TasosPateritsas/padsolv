@@ -52,8 +52,8 @@ export const site = {
     durationMin: 30,
   },
   google: {
-    profileUrl: "https://www.google.com/maps/search/?api=1&query=Genesis%20Athens",
-    reviewUrl: "https://www.google.com/maps/search/?api=1&query=Genesis%20Athens",
+    profileUrl: "https://g.page/r/CWDdk9bcyOwqECE",
+    reviewUrl: "https://g.page/r/CWDdk9bcyOwqECE/review",
   },
   images: {
     howWeWorkBg: "/contact/how-we-work.jpg",

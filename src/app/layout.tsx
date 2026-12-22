@@ -93,6 +93,7 @@ function organizationJsonLd(includeWebsite: boolean) {
           addressCountry: "GR",
         },
         areaServed: "Worldwide",
+        sameAs: [site.google.profileUrl],
         knowsAbout: ["Web development", "Eshops", "App development", "AI agents", "AI workflows"],
         founder: site.founders.map((name) => ({ "@type": "Person", name })),
         openingHoursSpecification: [
