@@ -1,0 +1,13 @@
+// Email Worker for info@padsolv.com. Separate from the site Worker in the repo root.
+// Deploy from this folder: npx wrangler deploy
+// The recipients are a secret, never committed:
+//   npx wrangler secret put FORWARD_TO   (comma-separated, each a verified Email Routing destination)
+// The Email Routing rule for info@padsolv.com must use the action "Send to a Worker" → padsolv-info-forward.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "padsolv-info-forward",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}
